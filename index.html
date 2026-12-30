@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Studio — Layout &amp; Acoustic Plan</title>
+<style>
+  :root{
+    --paper:#f3eee5;
+    --card:#fbf8f1;
+    --ink:#221f1b;
+    --body:#4d473f;
+    --muted:#6e675d;
+    --line:#d6ccbc;
+    --line-dark:#b9ad9b;
+    --rust:#a8452d;
+    --rust-soft:#f0ddd5;
+    --teal:#2d5f61;
+    --teal-soft:#dce9e8;
+    --gold:#b98a45;
+    --blue:#6f9aa5;
+    --shadow:0 18px 50px rgba(46,38,29,.10);
+    --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font:15px/1.55 var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255,255,255,.55), transparent 34%),
+      radial-gradient(circle at 88% 22%, rgba(184,154,106,.10), transparent 30%);
+  }
+  a{ color:var(--rust); }
+  p{ margin:0 0 1em; }
+  strong,b{ font-weight:600; }
+  em{ font-style:italic; }
+  .wrap{ width:min(1120px,calc(100% - 48px)); margin-inline:auto; }
+
+  .topbar{ border-bottom:1px solid var(--line); padding:14px 0; }
+  .topbar .wrap{
+    display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;
+    font:9.5px/1.4 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+  }
+  .topbar b{ color:var(--ink); font-weight:600; }
+
+  .hero{ padding:64px 0 38px; }
+  .hero-grid{ display:grid; grid-template-columns:1.35fr .65fr; gap:52px; align-items:end; }
+  .kicker{
+    margin:0 0 18px; font:10px/1.4 var(--mono); letter-spacing:.2em;
+    text-transform:uppercase; color:var(--rust); font-weight:600;
+  }
+  h1{
+    margin:0; font-family:var(--display); font-weight:500;
+    font-size:clamp(52px,7.4vw,92px); line-height:.88; letter-spacing:-.04em;
+  }
+  h1 em{ color:var(--rust); font-weight:400; }
+  .lede{ max-width:640px; margin:26px 0 0; font-size:17px; line-height:1.55; color:var(--body); }
+  .brief{
+    border:1px solid var(--line-dark); background:rgba(251,248,241,.72);
+    padding:22px 24px; box-shadow:var(--shadow);
+  }
+  .brief h2{
+    margin:0 0 14px; font:9.5px/1.4 var(--mono); letter-spacing:.17em;
+    text-transform:uppercase; color:var(--rust);
+  }
+  .brief dl{ display:grid; grid-template-columns:76px 1fr; gap:9px 14px; margin:0; font-size:12.5px; }
+  .brief dt{ font:9px/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding-top:2px; }
+  .brief dd{ margin:0; color:var(--ink); }
+
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+    margin-top:40px; padding-top:18px; border-top:1px solid var(--ink);
+  }
+  .stat b{ display:block; font-family:var(--display); font-size:28px; font-weight:500; line-height:1; letter-spacing:-.02em; }
+  .stat span{ display:block; margin-top:6px; font:9px/1.45 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .assumption{
+    margin:22px 0 0; font-size:12px; color:var(--muted); max-width:820px;
+    border-left:2px solid var(--line-dark); padding-left:12px;
+  }
+
+  .toc{
+    display:flex; gap:8px 24px; flex-wrap:wrap; padding:13px 0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    font:9.5px/1.4 var(--mono); letter-spacing:.13em; text-transform:uppercase;
+  }
+  .toc a{ color:var(--muted); text-decoration:none; }
+  .toc a:hover{ color:var(--rust); }
+
+  section{ padding:58px 0; border-top:1px solid var(--line); }
+  .section-head{ display:grid; grid-template-columns:220px 1fr; gap:36px; margin-bottom:28px; }
+  .section-head h2{
+    margin:0; font-family:var(--display); font-size:36px; line-height:1.02;
+    letter-spacing:-.025em; font-weight:500;
+  }
+  .section-head p{ margin:0; color:var(--body); max-width:720px; font-size:15.5px; }
+  .section-head .kicker{ margin-bottom:10px; }
+
+  .plan-card{ background:var(--card); border:1px solid var(--line-dark); box-shadow:var(--shadow); }
+  .plan-toolbar{
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    padding:14px 18px; border-bottom:1px solid var(--line);
+  }
+  .modes{ display:flex; gap:6px; flex-wrap:wrap; }
+  .mode-btn{
+    appearance:none; border:1px solid var(--line-dark); background:transparent; color:var(--ink);
+    padding:7px 12px; border-radius:999px; cursor:pointer;
+    font:9.5px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+  }
+  .mode-btn:hover{ border-color:var(--rust); color:var(--rust); }
+  .mode-btn[aria-pressed="true"]{ background:var(--ink); color:var(--card); border-color:var(--ink); }
+  .print-btn{
+    appearance:none; border:0; background:transparent; color:var(--muted); cursor:pointer;
+    font:9.5px/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  }
+  .print-btn:hover{ color:var(--rust); }
+  .scroll-hint{ display:none; font:9px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .plan-note{ margin:0; padding:10px 20px 0; font:9px/1.5 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+  .plan-note b{ color:var(--ink); font-weight:600; }
+
+  .editor{ border-bottom:1px solid var(--line); background:#fdfaf4; }
+  .editor summary{
+    display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:12px 18px; cursor:pointer; list-style:none;
+    font:9.5px/1.4 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+  }
+  .editor summary::-webkit-details-marker{ display:none; }
+  .editor summary::after{ content:"+"; font-size:14px; color:var(--rust); line-height:1; }
+  .editor[open] summary::after{ content:"–"; }
+  .editor summary b{ color:var(--ink); font-weight:600; }
+  .editor summary .hint{ color:var(--muted); letter-spacing:.06em; text-transform:none; font-size:10px; }
+  .editor[open] summary{ border-bottom:1px solid var(--line); }
+  .editor-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:18px 22px; padding:16px 18px 6px; }
+  .editor fieldset{ border:0; margin:0; padding:0; min-width:0; }
+  .editor legend{ padding:0 0 8px; font:8.5px/1.4 var(--mono); letter-spacing:.13em; text-transform:uppercase; color:var(--rust); }
+  .editor label{ display:grid; grid-template-columns:58px 1fr; align-items:center; gap:8px; margin-bottom:6px; font-size:11.5px; color:var(--body); }
+  .editor .field{ position:relative; display:block; }
+  .editor input,.editor select{
+    width:100%; border:1px solid var(--line-dark); background:#fffdf8; color:var(--ink);
+    padding:5px 22px 5px 7px; font:11.5px/1.2 var(--mono); border-radius:0; appearance:none;
+  }
+  .editor select{ padding-right:22px; background-image:linear-gradient(45deg,transparent 50%,#6e675d 50%),linear-gradient(135deg,#6e675d 50%,transparent 50%); background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%; background-size:4px 4px,4px 4px; background-repeat:no-repeat; }
+  .editor input:focus,.editor select:focus{ outline:2px solid var(--rust-soft); border-color:var(--rust); }
+  .editor .field i{ position:absolute; right:7px; top:50%; transform:translateY(-50%); font:9px/1 var(--mono); font-style:normal; color:var(--muted); pointer-events:none; }
+  .editor .flip-btn{
+    width:100%; border:1px solid var(--line-dark); background:#fffdf8; color:var(--ink);
+    padding:5px 7px; cursor:pointer; font:10.5px/1.2 var(--mono); letter-spacing:.02em; text-align:left;
+  }
+  .editor .flip-btn:hover{ border-color:var(--rust); color:var(--rust); }
+  .editor-foot{ display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding:4px 18px 14px; }
+  .editor-foot .status{ font:9.5px/1.5 var(--mono); letter-spacing:.04em; color:var(--muted); }
+  .editor-foot .status b{ color:var(--ink); font-weight:600; }
+  .reset-btn{
+    appearance:none; border:1px solid var(--line-dark); background:transparent; color:var(--muted);
+    padding:6px 10px; cursor:pointer; font:9px/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  }
+  .reset-btn:hover{ border-color:var(--rust); color:var(--rust); }
+  .plan [data-drag]{ cursor:grab; }
+  .plan [data-drag]:hover{ filter:brightness(1.03); }
+  body.is-dragging{ user-select:none; -webkit-user-select:none; }
+  body.is-dragging .plan [data-drag]{ cursor:grabbing; }
+  .plan-wrap{
+    padding:12px 18px 18px;
+    background-color:#f8f2e7;
+    background-image:
+      linear-gradient(rgba(120,100,80,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,100,80,.035) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  svg.plan{ width:100%; height:auto; display:block; }
+  .plan [class*="-overlay"]{ transition:opacity .25s ease; }
+  .plan[data-mode="mix"] .track-overlay,
+  .plan[data-mode="mix"] .voice-overlay{ opacity:.12; }
+  .plan[data-mode="track"] .mix-overlay,
+  .plan[data-mode="track"] .voice-overlay{ opacity:.12; }
+  .plan[data-mode="voice"] .mix-overlay,
+  .plan[data-mode="voice"] .track-overlay{ opacity:.12; }
+
+  .legend{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:12px 20px;
+    padding:16px 18px; border-top:1px solid var(--line);
+  }
+  .legend-item{ display:flex; gap:9px; align-items:flex-start; font-size:12px; color:var(--muted); line-height:1.35; }
+  .swatch{ flex:0 0 18px; height:18px; border:1px solid var(--line-dark); margin-top:1px; }
+  .swatch.abs{ background:repeating-linear-gradient(45deg,#f2e2db 0 4px,#b4573e 4px 6px); }
+  .swatch.trap{ background:repeating-linear-gradient(-45deg,#dfeceb 0 4px,#3a7476 4px 6px); }
+  .swatch.cloud{ background:repeating-linear-gradient(45deg,rgba(242,226,219,.5) 0 7px,rgba(180,87,62,.55) 7px 8px); border-style:dashed; }
+  .swatch.curtain{ background:repeating-linear-gradient(90deg,#d9eaec 0 3px,#4c858c 3px 4px); }
+  .swatch.furniture{ background:#d9c3a0; }
+  .swatch.heater{ background:repeating-linear-gradient(0deg,#efe7d8 0 2px,#b9ad9b 2px 3px); }
+  .swatch.mic{ background:radial-gradient(circle,#a8452d 0 4px,transparent 4px),radial-gradient(circle,transparent 0 6px,#a8452d 6px 7px,transparent 7px); }
+  .swatch.ears{ background:radial-gradient(circle,transparent 0 4px,#2d5f61 4px 5px,transparent 5px),linear-gradient(#2d5f61,#2d5f61) center/1px 14px no-repeat,linear-gradient(#2d5f61,#2d5f61) center/14px 1px no-repeat; }
+
+  .principles{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:28px; }
+  .principle{ background:var(--card); padding:22px; }
+  .principle .n{ font:9.5px/1 var(--mono); letter-spacing:.14em; color:var(--rust); }
+  .principle h3{ margin:9px 0 8px; font-family:var(--display); font-size:20px; font-weight:500; letter-spacing:-.01em; }
+  .principle p{ margin:0; font-size:13px; line-height:1.5; color:var(--body); }
+
+  .table-wrap{ overflow-x:auto; border:1px solid var(--line); background:var(--card); }
+  table{ width:100%; border-collapse:collapse; font-size:13px; }
+  th{
+    text-align:left; background:#f5efe4; color:var(--muted);
+    font:9px/1.4 var(--mono); letter-spacing:.11em; text-transform:uppercase;
+    padding:11px 13px; border-bottom:1px solid var(--line-dark); white-space:nowrap;
+  }
+  td{ padding:11px 13px; border-bottom:1px solid #e8e0d3; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td b{ font-weight:600; }
+  .tag{ display:inline-block; padding:2px 7px; border-radius:999px; background:var(--rust-soft); color:var(--rust); font:8.5px/1.5 var(--mono); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+  .tag.teal{ background:var(--teal-soft); color:var(--teal); }
+  .tag.gold{ background:#f3e8d4; color:#8b642b; }
+
+  .callout{ border-left:3px solid var(--rust); background:#f9efe9; padding:18px 22px; margin:24px 0; }
+  .callout p:last-child{ margin-bottom:0; }
+  .callout .label{ display:block; margin-bottom:6px; font:9px/1.4 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--rust); }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .figure{ border:1px solid var(--line); background:var(--card); padding:16px; }
+  .figure svg{ width:100%; height:auto; display:block; }
+  .figure figcaption{ margin-top:10px; font-size:11.5px; line-height:1.45; color:var(--muted); }
+
+  .mode-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .mode-card{ background:var(--card); border:1px solid var(--line-dark); padding:24px; }
+  .mode-card .kicker{ margin-bottom:8px; }
+  .mode-card h3{ margin:0 0 8px; font-family:var(--display); font-size:24px; font-weight:500; letter-spacing:-.02em; }
+  .mode-card p{ font-size:13px; color:var(--body); }
+  .mode-card ul,.mode-card ol{ margin:12px 0 0; padding-left:18px; font-size:12.5px; color:var(--body); }
+  .mode-card li{ margin-bottom:7px; }
+
+  .flow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .flow-col{ display:flex; flex-direction:column; gap:6px; }
+  .flow-label{ font:8.5px/1.4 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .flow-node{ border:1px solid var(--line-dark); background:var(--card); padding:8px 11px; font-size:12px; white-space:nowrap; }
+  .flow-arrow{ color:var(--rust); font-size:18px; line-height:1; }
+
+  .note-list{ margin:0; padding:0; list-style:none; }
+  .note-list li{ padding:10px 0 10px 22px; border-bottom:1px solid #e8e0d3; position:relative; font-size:13px; color:var(--body); }
+  .note-list li:last-child{ border-bottom:none; }
+  .note-list li::before{ content:"—"; position:absolute; left:0; color:var(--rust); }
+  .note-list b{ color:var(--ink); }
+
+  .price{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+  footer{ padding:34px 0 56px; border-top:1px solid var(--line); }
+  footer .wrap{ display:flex; justify-content:space-between; gap:28px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); }
+  footer p{ max-width:720px; margin:0; }
+
+  @media (max-width:900px){
+    .hero-grid,.section-head,.split{ grid-template-columns:1fr; }
+    .hero-grid{ gap:32px; }
+    .section-head{ gap:12px; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .principles,.mode-grid{ grid-template-columns:1fr; }
+    .legend{ grid-template-columns:repeat(2,1fr); }
+    .editor-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:700px){
+    .plan-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    svg.plan{ min-width:680px; }
+    .scroll-hint{ display:inline-block; }
+  }
+  @media (max-width:560px){
+    .wrap{ width:calc(100% - 32px); }
+    .hero{ padding-top:42px; }
+    .legend{ grid-template-columns:1fr; }
+    .brief dl{ grid-template-columns:70px 1fr; }
+    .stats{ gap:14px; }
+    .editor-grid{ grid-template-columns:1fr; }
+    .editor label{ grid-template-columns:66px 1fr; }
+    section{ padding:42px 0; }
+  }
+
+  @media print{
+    @page{ size:A4 portrait; margin:12mm; }
+    body{ background:#fff; font-size:9.5pt; }
+    body::before{ display:none; }
+    .topbar,.toc,.plan-toolbar,.print-btn,.editor{ display:none !important; }
+    .plan [data-selection]{ display:none !important; }
+    .hero{ padding:0 0 18px; }
+    section{ padding:22px 0; }
+    .plan-card,.mode-card,.figure,.callout,.principle,.legend{ break-inside:avoid; }
+    thead{ display:table-header-group; }
+    tr{ break-inside:avoid; }
+    .plan-card,.table-wrap,.mode-card,.figure,.brief{ box-shadow:none; }
+    .plan [class*="-overlay"]{ opacity:1 !important; }
+    a{ color:inherit; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <span><b>Home studio</b> · Layout study 01</span>
+    <span id="metaRoom">3.6 × 4.6 × 2.5 m · Flat · One room</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">One-room redesign · mixing / tracking / voice</p>
+        <h1>One room.<br><em>Three modes.</em></h1>
+        <p class="lede">A working layout for a <span id="heroArea">16.6</span> m² flat room: a symmetrical mix position, a clear 2 × 2 m tracking zone, and a home for an upright piano, a Hammond organ, amps and a heater — without turning the room into a foam box.</p>
+      </div>
+      <aside class="brief">
+        <h2>The brief</h2>
+        <dl>
+          <dt>Room</dt><dd id="briefRoom">3.6 × 4.6 m, 2.5 m high</dd>
+          <dt>Building</dt><dd>Flat; neighbours to consider</dd>
+          <dt>Use</dt><dd>Mixing, instrument tracking, podcast / voice</dd>
+          <dt>Gear</dt><dd>Desk + 2 monitors, upright piano, Hammond organ (no Leslie), 2 amps</dd>
+          <dt>Openings</dt><dd>One door, one window</dd>
+          <dt>Approach</dt><dd>Rental-friendly; stands, seals and movable panels</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="statArea">16.6</b><span>m² floor area</span></div>
+      <div class="stat"><b id="statVol">41.4</b><span>m³ room volume</span></div>
+      <div class="stat"><b id="statEars">1.5</b><span>m ears to desk wall</span></div>
+      <div class="stat"><b id="statSpread">1.2</b><span>m monitor triangle</span></div>
+    </div>
+    <p class="assumption" id="assumptionText">Drawn for a 3.6 × 4.6 × 2.5 m room, door on the rear short wall (left), window on the right long wall (rear half). Edit the measurements or drag items in the plan below; the drawing and the numbers update together.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap" style="display:flex;gap:8px 24px;flex-wrap:wrap">
+    <a href="#plan">01 · Plan</a>
+    <a href="#logic">02 · Why it works</a>
+    <a href="#placement">03 · Placement</a>
+    <a href="#treatment">04 · Treatment</a>
+    <a href="#isolation">05 · Isolation</a>
+    <a href="#modes">06 · Three modes</a>
+    <a href="#build">07 · Build &amp; budget</a>
+  </div>
+</nav>
+
+<main>
+<section id="plan">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">01 · The plan</p>
+        <h2>Everything has one job.</h2>
+      </div>
+      <p>The front third is the mix room. The middle is the tracking square. The rear and side walls hold the instruments, the entry and the acoustic weak points. Nothing important sits in the middle of the floor, and every heavy item is on a wall.</p>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-toolbar">
+        <div class="modes" role="group" aria-label="Highlight a working mode">
+          <button class="mode-btn" data-mode="all" aria-pressed="true">All</button>
+          <button class="mode-btn" data-mode="mix" aria-pressed="false">Mix</button>
+          <button class="mode-btn" data-mode="track" aria-pressed="false">Track</button>
+          <button class="mode-btn" data-mode="voice" aria-pressed="false">Voice</button>
+        </div>
+        <span class="scroll-hint">Swipe the plan sideways to read the labels</span>
+        <button class="print-btn" type="button">Print / save PDF</button>
+      </div>
+
+      <details class="editor" open>
+        <summary><span><b>Edit measurements</b> — room, desk, window, door, heater</span><span class="hint">Changes redraw the plan</span></summary>
+        <div class="editor-grid">
+          <fieldset>
+            <legend>Room</legend>
+            <label>Width <span class="field"><input type="number" id="roomW" min="2.4" max="8" step="0.05" value="3.6" aria-label="Room width in metres"><i>m</i></span></label>
+            <label>Length <span class="field"><input type="number" id="roomL" min="2.4" max="8" step="0.05" value="4.6" aria-label="Room length in metres"><i>m</i></span></label>
+            <label>Height <span class="field"><input type="number" id="roomH" min="2.2" max="4" step="0.05" value="2.5" aria-label="Room height in metres"><i>m</i></span></label>
+            <label>Triangle <span class="field"><input type="number" id="mixSpread" min="0.8" max="2.2" step="0.05" value="1.2" aria-label="Monitor triangle width in metres"><i>m</i></span></label>
+            <label>Ears <span class="field"><input type="number" id="mixEars" min="0.8" max="6" step="0.05" value="1.5" aria-label="Distance from the wall behind the desk to the ears in metres"><i>m</i></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Desk</legend>
+            <label>Wall <span class="field"><select id="deskWall" aria-label="Desk wall"><option value="front" selected>Front</option><option value="rear">Rear</option><option value="left">Left</option><option value="right">Right</option></select></span></label>
+            <label>Shape <span class="field"><select id="deskShape" aria-label="Desk shape"><option value="rect" selected>Rectangle</option><option value="tri">Triangle / corner</option></select></span></label>
+            <label id="deskCornerRow" style="display:none">Corner <span class="field"><select id="deskCorner" aria-label="Desk corner"><option value="start" selected>Start</option><option value="end">End</option></select></span></label>
+            <label><span class="lab" id="deskWLabel">Width</span> <span class="field"><input type="number" id="deskW" min="0.6" max="3" step="0.05" value="1.6" aria-label="Desk width in metres"><i>m</i></span></label>
+            <label><span class="lab" id="deskDLabel">Depth</span> <span class="field"><input type="number" id="deskD" min="0.4" max="2.5" step="0.05" value="0.75" aria-label="Desk depth in metres"><i>m</i></span></label>
+            <label id="deskOffsetRow"><span class="lab">Offset</span> <span class="field"><input type="number" id="deskOffset" min="0" max="8" step="0.05" value="1" aria-label="Desk offset from wall corner in metres"><i>m</i></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Window</legend>
+            <label>Wall <span class="field"><select id="winWall" aria-label="Window wall"><option value="front">Front</option><option value="rear">Rear</option><option value="left">Left</option><option value="right" selected>Right</option></select></span></label>
+            <label>Offset <span class="field"><input type="number" id="winOffset" min="0" max="8" step="0.05" value="1.6" aria-label="Window offset from wall corner in metres"><i>m</i></span></label>
+            <label>Width <span class="field"><input type="number" id="winWidth" min="0.4" max="6" step="0.05" value="1.5" aria-label="Window width in metres"><i>m</i></span></label>
+            <label>Sill <span class="field"><input type="number" id="winSill" min="0" max="3" step="0.05" value="0.9" aria-label="Window sill height in metres"><i>m</i></span></label>
+            <label>Height <span class="field"><input type="number" id="winHeight" min="0.3" max="3" step="0.05" value="1.2" aria-label="Window height in metres"><i>m</i></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Door</legend>
+            <label>Wall <span class="field"><select id="doorWall" aria-label="Door wall"><option value="front">Front</option><option value="rear" selected>Rear</option><option value="left">Left</option><option value="right">Right</option></select></span></label>
+            <label>Offset <span class="field"><input type="number" id="doorOffset" min="0" max="8" step="0.05" value="0.25" aria-label="Door offset from wall corner in metres"><i>m</i></span></label>
+            <label>Width <span class="field"><input type="number" id="doorWidth" min="0.6" max="1.6" step="0.05" value="0.9" aria-label="Door width in metres"><i>m</i></span></label>
+            <label>Hinge <span class="field"><button class="flip-btn" type="button" id="flipDoor" title="Click to flip the door to the other hinge side">Flip: near</button></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Heater</legend>
+            <label>Wall <span class="field"><select id="heatWall" aria-label="Heater wall"><option value="front">Front</option><option value="rear">Rear</option><option value="left">Left</option><option value="right" selected>Right</option></select></span></label>
+            <label>Offset <span class="field"><input type="number" id="heatOffset" min="0" max="8" step="0.05" value="1.7" aria-label="Heater offset from wall corner in metres"><i>m</i></span></label>
+            <label>Width <span class="field"><input type="number" id="heatWidth" min="0.3" max="3" step="0.05" value="1.2" aria-label="Heater width in metres"><i>m</i></span></label>
+            <label>Depth <span class="field"><input type="number" id="heatDepth" min="0.06" max="0.3" step="0.01" value="0.12" aria-label="Heater depth in metres"><i>m</i></span></label>
+          </fieldset>
+        </div>
+        <div class="editor-foot">
+          <span class="status" id="selectionInfo">Drag any item in the plan. Use the fields above to change the room or openings.</span>
+          <button class="reset-btn" type="button" id="resetLayout">Reset layout</button>
+        </div>
+      </details>
+
+      <div class="plan-wrap">
+        <svg class="plan" id="planSvg" data-mode="all" viewBox="0 0 780 900" role="img" aria-labelledby="planTitle planDesc">
+          <title id="planTitle">Home studio floor plan</title>
+          <desc id="planDesc">Interactive floor plan. Drag instruments, the desk, amps and heater to rearrange the room.</desc>
+        </svg>
+      </div>
+
+      <p class="plan-note"><b>Print tip:</b> print the plan at A3 for a wall copy (or A4 at 141%); the text sections are set for A4.</p>
+
+      <div class="legend">
+        <div class="legend-item"><span class="swatch abs"></span><span>Broadband absorber, 10 cm</span></div>
+        <div class="legend-item"><span class="swatch trap"></span><span>Corner bass trap, 40 × 40 cm</span></div>
+        <div class="legend-item"><span class="swatch cloud"></span><span>Cloud / overhead panel</span></div>
+        <div class="legend-item"><span class="swatch curtain"></span><span>Acoustic curtain</span></div>
+        <div class="legend-item"><span class="swatch furniture"></span><span>Instrument / furniture</span></div>
+        <div class="legend-item"><span class="swatch heater"></span><span>Heater / radiator</span></div>
+        <div class="legend-item"><span class="swatch mic"></span><span>Mic starting position</span></div>
+        <div class="legend-item"><span class="swatch ears"></span><span>Listening position</span></div>
+        <div class="legend-item"><span class="swatch" style="background:linear-gradient(135deg,transparent 45%,#2d5f61 45% 55%,transparent 55%)"></span><span>Monitor axis (dashed)</span></div>
+      </div>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="n">01</div>
+        <h3>Symmetry at the front</h3>
+        <p>The desk is centred on the short wall and the monitors are equidistant. This is the one place in the room where left–right symmetry matters; the rear asymmetries sit behind your ears.</p>
+      </div>
+      <div class="principle">
+        <div class="n">02</div>
+        <h3>Listen down the long axis</h3>
+        <p id="principleLength">Firing the monitors down the 4.6 m length gives the low end more distance to decay and keeps the rear wall 3 m behind your head, rather than 1.8 m.</p>
+      </div>
+      <div class="principle">
+        <div class="n">03</div>
+        <h3>Instruments on the perimeter</h3>
+        <p>Piano on the west wall, organ on the rear wall, amps under the window. The heavy, loud and reflective objects become part of the room instead of obstacles in the middle.</p>
+      </div>
+      <div class="principle">
+        <div class="n">04</div>
+        <h3>One clear tracking square</h3>
+        <p>A 2 × 2 m rug stays empty. That is enough for a mic stand, a music stand, two gobos and one player — and it doubles as the voiceover position.</p>
+      </div>
+      <div class="principle">
+        <div class="n">05</div>
+        <h3>Bass lives in the corners</h3>
+        <p>Three full-height corner traps and a door panel address the 37–69 Hz axial modes. Thin foam on the walls will not; depth and coverage will.</p>
+      </div>
+      <div class="principle">
+        <div class="n">06</div>
+        <h3>Door and window are the leaks</h3>
+        <p>For the neighbours, the door gaps and single glazing matter more than any panel. Seal first, curtain second, and treat the room for your ears after that.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="logic">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">02 · Why it works</p>
+        <h2>The room decides, not the gear.</h2>
+      </div>
+      <p>In a small room, the biggest improvements come from where the speakers, ears and heavy objects sit. The layout below follows five rules: symmetry at the front, distance down the long axis, instruments on the perimeter, a clear centre, and deep absorption in the corners.</p>
+    </div>
+
+    <div class="split">
+      <div>
+        <p id="frontHalf"><strong>The front half is a proper listening room.</strong> The desk is centred on the 3.6 m wall, the monitors sit 0.45 m off that wall, and the ears land 1.5 m from it — about 32% of the room length. The 1.2 m equilateral triangle puts the tweeters at ear height and keeps the first side-wall reflections on solid wall, not on the window.</p>
+        <p><strong>The window is behind you, not between the speakers.</strong> Its rear-half position means the first reflection points fall at roughly 3.5–3.7 m from the rear wall, on the solid side walls. The glass still needs a heavy curtain, but it is no longer the thing that smears the centre image.</p>
+        <p><strong>The rear is a working wall.</strong> The organ, door and window are all behind the mix position. That is where their asymmetry costs the least, and it keeps the entry and the 0.9 m door swing clear.</p>
+      </div>
+      <div>
+        <p><strong>The instruments are mass and diffusion.</strong> The upright piano against the west wall and the Hammond against the rear wall break up two large parallel surfaces. The amps sit under the window on stands, off the floor and out of the corners. None of them blocks the 2 × 2 m tracking square.</p>
+        <p><strong>Height is part of the plan.</strong> Desk 0.74 m, tweeters 1.2 m, absorbers 0.5–1.7 m, cloud 2.2 m. The cloud is the ceiling’s first-reflection panel; the side panels are at the same ear-height band, so the early reflections arrive from the same acoustic plane.</p>
+        <p><strong>Everything can come out.</strong> No structural work, no glued foam. Stands, seals, a curtain, a rug and two wheeled gobos. In a rented flat, that is the difference between a design you can build and one you cannot.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:28px">
+      <table>
+        <thead><tr><th>Number</th><th>Value</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td><b>Room modes</b></td><td class="price">37 / 48 / 69 Hz axial</td><td>A 61 Hz tangential mode sits between them. The low end is clustered: deep corner traps and measurement first; thin foam does nothing here.</td></tr>
+          <tr><td><b>Listening position</b></td><td class="price" id="posEarsValue">1.5 m from front wall</td><td id="posEarsWhy">About 32% of the room length. Far enough to avoid the pressure zone at the wall, close enough to keep the rear wall 3 m behind you.</td></tr>
+          <tr><td><b>Monitor triangle</b></td><td class="price" id="posTriangleValue">1.2 m equilateral</td><td id="posTriangleWhy">Tweeters at 1.2 m, 0.45 m off the front wall, toed in 12–15°. Start here, then measure and adjust.</td></tr>
+          <tr><td><b>First reflections</b></td><td class="price">0.5–1.7 m height</td><td>Side panels cover the mirror points; the cloud covers the ceiling path; the rug covers the floor path.</td></tr>
+          <tr><td><b>Tracking square</b></td><td class="price">2.0 × 2.0 m</td><td>Enough for a mic stand, player and two gobos. Keeps the centre of the room from becoming storage.</td></tr>
+          <tr><td><b>Walkway</b></td><td class="price">0.7 m minimum</td><td>Between the organ bench and the amp dock; 0.9 m at the door swing. Nothing heavy in the entry path.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="label">The trade-off</span>
+      <p>This is one room, not a studio complex. Piano, organ and amps will bleed into each other and into the mix position. Record one source at a time, use the gobos, DI the organ, and keep the desk clear. A drum kit would change the whole plan; it is not in this version.</p>
+    </div>
+  </div>
+</section>
+
+<section id="placement">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">03 · Placement</p>
+        <h2>The build sheet.</h2>
+      </div>
+      <p id="placementIntro">Every item has a footprint and a reason. The positions below are the starting layout; drag the items in the plan above to suit your room. The door and window can be moved from the measurement panel.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Footprint</th><th>Position</th><th>Why / notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>Desk</b></td><td class="price" id="deskSize">1.6 × 0.75 m</td><td id="deskPos">Centred on the front wall, 10 cm off it</td><td>Shallow desk, screen low and centred. No speakers on the desk; no rack tower between the monitors.</td></tr>
+          <tr><td><b>Monitors</b></td><td class="price">2 × stands</td><td id="monitorPos">1.2 m apart, 0.45 m off the front wall, tweeters 1.2 m</td><td>Sand-filled stands, decoupled from the floor, toed in 12–15°. Adjust after measuring.</td></tr>
+          <tr><td><b>Chair / ears</b></td><td class="price">—</td><td id="chairPos">1.5 m from the front wall, on the centre line</td><td>Ears at the apex of the triangle. The mark is the one place you should not move casually.</td></tr>
+          <tr><td><b>Upright piano</b></td><td class="price">1.5 × 0.65 m</td><td id="pianoPos">West wall, 1.1–2.6 m from the rear wall; keyboard faces east</td><td>10 cm off the wall, on caster cups and a rug. Best on an internal wall, away from the window and any radiator. Check floor loading if upstairs.</td></tr>
+          <tr><td><b>Hammond organ</b></td><td class="price">1.1 × 0.7 m + bench</td><td id="organPos">Rear wall, 0.5–1.6 m from the east wall; faces north</td><td>On isolation pads, 10 cm off the wall. Direct out is the night-time workflow; no Leslie means no rotating cabinet to isolate.</td></tr>
+          <tr><td><b>Amps</b></td><td class="price">2 × 0.55 × 0.45 m</td><td id="ampPos">East wall under the window, 1.75–2.95 m from the rear wall</td><td>On isolation stands, 0.3 m off the wall, angled 15° into the room. Not in a corner. Move one out for tracking if needed.</td></tr>
+          <tr><td><b>Heater</b></td><td class="price" id="heatSize">1.2 × 0.12 m</td><td id="heatPos">Right wall, under the window; keep 0.3 m clear</td><td>Radiator or panel heater. Do not box it in; leave the top and front open so convection still works, and keep the piano away from it.</td></tr>
+          <tr><td><b>Rug</b></td><td class="price">2.0 × 2.0 m</td><td id="rugPos">Centre of the room, 1.3–3.3 m from the rear wall</td><td>Wool or dense cotton with an underlay. It kills the floor reflection without deadening the whole room.</td></tr>
+          <tr><td><b>Gobos</b></td><td class="price">2 × 0.6 × 1.8 m</td><td>Stored against the west/rear wall; deployed behind the voice position and between sources</td><td>Wheeled panels. One behind the talker, one between the amp and the piano for tracking.</td></tr>
+          <tr><td><b>Door</b></td><td class="price" id="doorSize">0.9 m swing</td><td id="doorPos">Rear wall, 0.25–1.15 m from the left corner; hinge near, opens inward</td><td>Seal the perimeter and add a drop seal. A 5 cm panel on the room side; keep the handle, vent and fire rating intact. Use Flip to change hinge side.</td></tr>
+          <tr><td><b>Window</b></td><td class="price" id="winSize">1.5 × 1.2 m</td><td id="winPos">Right long wall, 1.5–3.0 m from the rear wall; sill 0.9 m</td><td>Heavy acoustic curtain for mixing; removable secondary glazing if neighbour noise is the issue. Amps sit below the sill.</td></tr>
+          <tr><td><b>Treatment</b></td><td class="price">See schedule</td><td>Corners, desk wall, side mirror points, ceiling, rear wall</td><td>Bass first, then desk wall and cloud, then side panels, then door/window and gobos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split" style="margin-top:24px">
+      <div class="figure">
+        <p class="kicker" style="margin-bottom:8px">If your room is different</p>
+        <ul class="note-list">
+          <li><b>Door on a long wall:</b> rotate the whole plan 90°. Keep the desk on the opposite short wall and the window behind the mix position.</li>
+          <li><b>Window behind the desk:</b> heavy curtain, desk 0.45 m off the wall, and do not aim the monitors at glass. If you can, turn the desk to a solid wall.</li>
+          <li><b>Piano wall is the party wall:</b> swap piano and organ. Keep both 10 cm off the wall and on pads; the piano is the harder source to isolate.</li>
+          <li><b>Room is larger (20 m²+):</b> keep the same zones, widen the triangle to 1.4–1.6 m and add a small sofa only if it does not block the tracking square.</li>
+        </ul>
+      </div>
+      <div class="figure">
+        <p class="kicker" style="margin-bottom:8px">Keep clear</p>
+        <ul class="note-list">
+          <li><b>Door swing:</b> 0.9 m. The piano starts 0.2 m beyond the open leaf; do not put a case or stand in the arc.</li>
+          <li><b>Centre line:</b> no rack, lamp or plant between the monitors. The desk surface should stay acoustically boring.</li>
+          <li><b>Corners:</b> traps own the corners. Do not park amps, cases or the vacuum cleaner there.</li>
+          <li><b>Window:</b> leave 0.3 m behind the amps so the curtain can close and the window can be opened for air between takes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="treatment">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">04 · Acoustic treatment</p>
+        <h2>Depth where it counts.</h2>
+      </div>
+      <p>The room needs a short, even decay and a clean first-reflection zone. Ten-centimetre panels handle the mid and upper range; only deep corner traps and thick rear absorption make a real difference at 37–69 Hz. Target 20–30% coverage, not a dead room.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Treatment</th><th>Size</th><th>Qty</th><th>Where</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td><b>T1</b></td><td>Corner bass trap <span class="tag teal">deep</span></td><td class="price">40 × 40 × 250 cm</td><td>3</td><td>Front-left, front-right, rear-right corners; floor to ceiling</td><td><span class="tag">1</span></td></tr>
+          <tr><td><b>T2</b></td><td>Broadband absorber</td><td class="price">60 × 120 × 10 cm</td><td>2</td><td>Wall behind each monitor, 0.5–1.7 m high</td><td><span class="tag">1</span></td></tr>
+          <tr><td><b>T3</b></td><td>Ceiling cloud</td><td class="price">160 × 120 × 10 cm</td><td>1</td><td>Above the desk, 2.2 m high; hung with a safety fixing</td><td><span class="tag">2</span></td></tr>
+          <tr><td><b>T4</b></td><td>Side reflection panels</td><td class="price">60 × 120 × 10 cm</td><td>2</td><td>West wall at 3.3–3.9 m; east wall at 3.2–3.8 m from rear; ear height</td><td><span class="tag">2</span></td></tr>
+          <tr><td><b>T5</b></td><td>Door panel</td><td class="price">80 × 180 × 5 cm</td><td>1</td><td>Room side of the door; removable clips, handle clear</td><td><span class="tag">2</span></td></tr>
+          <tr><td><b>T6</b></td><td>Acoustic curtain</td><td class="price">200 × 220 cm</td><td>1</td><td>Window; heavy three-layer lining, floor to just above the sill</td><td><span class="tag">2</span></td></tr>
+          <tr><td><b>T7</b></td><td>Rug + underlay</td><td class="price">200 × 200 cm</td><td>1</td><td>Centre tracking square; wool or dense cotton</td><td><span class="tag">2</span></td></tr>
+          <tr><td><b>T8</b></td><td>Mobile gobos</td><td class="price">60 × 180 × 10 cm</td><td>2</td><td>Stored west/rear; deployed behind voice and between sources</td><td><span class="tag gold">3</span></td></tr>
+          <tr><td><b>T9</b></td><td>Rear wall absorber</td><td class="price">120 × 60 × 10 cm</td><td>1</td><td>Above the organ, 1.2–1.8 m high</td><td><span class="tag gold">3</span></td></tr>
+          <tr><td><b>T10</b></td><td>Diffuser <em>(optional)</em></td><td class="price">60 × 120 cm</td><td>1</td><td>Rear wall above the organ, if the room feels too dead after T1–T9</td><td><span class="tag gold">opt</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split" style="margin-top:24px">
+      <div class="figure">
+        <svg id="elevSvg" viewBox="0 0 480 340" role="img" aria-label="Front wall elevation showing desk, monitors, absorbers, cloud and corner traps"></svg>
+        <figcaption id="elevCaption">Front-wall elevation, looking south. The panels sit behind the monitors at ear height; the cloud is at 2.2 m. The desk stays shallow so the screen does not become a third speaker.</figcaption>
+      </div>
+
+      <div>
+        <div class="callout" style="margin-top:0">
+          <span class="label">Build spec</span>
+          <p><strong>Panels:</strong> 10 cm mineral wool at 60 kg/m³, 5 cm air gap, fabric-wrapped timber frame. <strong>Corners:</strong> stacked triangular offcuts (a “superchunk”), 40 × 40 cm, floor to ceiling. <strong>Cloud:</strong> 10 cm panel with a safety cable, not just eye hooks.</p>
+        </div>
+        <ul class="note-list">
+          <li><b>Bass first.</b> Put the traps in before the side panels; measure with REW and a UMIK-1 after each step. 37 Hz is the hard one: 40 cm porous traps help, but if the measurement shows a stubborn peak, consider a pressure-based (membrane) trap or a careful EQ cut.</li>
+          <li><b>Do not over-deaden.</b> 20–30% coverage keeps the piano and organ alive. If clapping sounds dead, stop adding absorption.</li>
+          <li><b>Keep the air gap.</b> A panel tight to the wall absorbs less low-mid. A 5 cm gap is free performance.</li>
+          <li><b>Ear-height band.</b> Side panels 0.6–1.8 m; the mirror point is where a helper holding a mirror at the wall sees the tweeter from the chair.</li>
+          <li><b>Safety.</b> No foam pyramids, no egg crates, no unsecured cloud above the desk. Mineral wool needs fabric and a frame.</li>
+        </ul>
+        <div class="callout">
+          <span class="label">Coverage target</span>
+          <p>About 20–30% of the room’s surface area, with a target RT60 of 0.25–0.35 s. In a <span id="treatmentArea">16.6</span> m² room that is roughly 15–20 m² of treatment including the rug and curtain. Measure; do not guess from the panel count.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="isolation">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">05 · Isolation</p>
+        <h2>Treatment is for you.<br>Isolation is for them.</h2>
+      </div>
+      <p>Absorbers make the room sound better from the chair. They do almost nothing for the neighbours. Isolation needs mass, sealing and decoupling — three things a rented flat makes hard. So the plan is honest: fix the weak paths, decouple what you can, and change the workflow at night.</p>
+    </div>
+
+    <div class="callout" style="margin-top:0">
+      <span class="label">Read this first</span>
+      <p>A rented flat cannot be made soundproof for bass at a sensible cost. Door seals and secondary glazing will take the edge off speech and highs; they will not stop a piano’s low end or an amp’s thump. A real room-within-room is the only reliable fix, and it costs more than the gear and eats 20–30 cm from every wall.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Weak point</th><th>What to do</th><th>Realistic result</th><th>Indicative cost</th></tr></thead>
+        <tbody>
+          <tr><td><b>Door gaps</b></td><td>Perimeter gaskets, automatic drop seal, solid-core door or an added mass layer; seal the frame</td><td>5–10 dB in mids/highs; little bass</td><td class="price">€60–200</td></tr>
+          <tr><td><b>Single window</b></td><td>Removable secondary glazing with a 100 mm air gap and compression seals; heavy curtain</td><td>5–10 dB in mids/highs; 0–5 dB bass</td><td class="price">€200–500</td></tr>
+          <tr><td><b>Floor</b></td><td>Thick rug and underlay; isolation pads under piano, organ and amps; amps off the floor</td><td>2–5 dB in highs; little low end</td><td class="price">€100–300</td></tr>
+          <tr><td><b>Party wall</b></td><td>Mass and decoupling only if you own; a filled bookcase helps a little. Foam does nothing.</td><td>0–5 dB; unpredictable</td><td class="price">€0–1,000+</td></tr>
+          <tr><td><b>Whole room</b></td><td>Room-within-room: isolated floor, decoupled stud walls, isolated ceiling, sealed door/window</td><td>20–30 dB; loses 20–30 cm per side</td><td class="price">€8k–20k</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split" style="margin-top:24px">
+      <div>
+        <h3 style="font-family:var(--display);font-size:24px;font-weight:500;margin:0 0 10px">The night workflow</h3>
+        <ul class="note-list">
+          <li><b>Hammond:</b> go direct. With no Leslie there is no reason to put a moving speaker in the room; use a rotary sim/IR and headphones.</li>
+          <li><b>Guitar:</b> DI or amp sim after 22:00. Track the real amp in the afternoon, reamp later if needed.</li>
+          <li><b>Piano:</b> the hard one. Schedule it, or use a silent system if the piano has one. Do not put it on a shared wall.</li>
+          <li><b>Voice:</b> the easiest. Dynamic mic, close, gobo behind the talker, curtain closed; the room disappears.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-family:var(--display);font-size:24px;font-weight:500;margin:0 0 10px">The neighbour protocol</h3>
+        <ul class="note-list">
+          <li><b>Introduce yourself before the first loud session.</b> Give a number and agree rough hours. Low-frequency noise is the complaint, not “volume”.</li>
+          <li><b>Invite them to hear it.</b> A short, polite demo does more than a paragraph of acoustic theory.</li>
+          <li><b>Check the lease and local quiet hours.</b> Fire-door seals must stay fire-rated; do not block escape routes or ventilation.</li>
+          <li><b>Measure the floor.</b> An upright piano is 200–300 kg. If you are upstairs, place it across the joists near a load-bearing wall and ask if unsure.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">06 · Three modes</p>
+        <h2>Switch the room,<br>not the walls.</h2>
+      </div>
+      <p>The layout is fixed; the working positions are not. Use the plan’s mode buttons to see where each job happens, then keep the transitions short enough that you actually make music.</p>
+    </div>
+
+    <div class="mode-grid">
+      <article class="mode-card">
+        <p class="kicker">Mode A</p>
+        <h3>Mix</h3>
+        <p>Close the curtain, shut the door, sit at the mark. No instrument cases between the speakers, no screen above the tweeter line.</p>
+        <ol>
+          <li>Set the 1.2 m triangle and ear height; measure with REW.</li>
+          <li>Tune the room with placement first, EQ cuts second. Never EQ a null.</li>
+          <li>Check the first reflections with the mirror test; add the side panels and cloud.</li>
+          <li>Reference three tracks you know; the room should feel neutral, not exciting.</li>
+        </ol>
+      </article>
+
+      <article class="mode-card">
+        <p class="kicker">Mode B</p>
+        <h3>Track</h3>
+        <p>The 2 × 2 m square is the stage. Roll the chair aside, deploy one gobo, and record one source at a time.</p>
+        <ol>
+          <li><b>Piano:</b> spaced pair 1.2–1.5 m out, one mic toward the treble, one toward the bass; check phase.</li>
+          <li><b>Organ:</b> DI plus a room mic 1 m out; rotary sim in the box. No Leslie to chase.</li>
+          <li><b>Amp:</b> dynamic mic 2–5 cm off the grille, slightly off-centre; gobo between amp and piano.</li>
+          <li>Keep the amp off the floor and out of the corner; re-amp or DI at night.</li>
+        </ol>
+      </article>
+
+      <article class="mode-card">
+        <p class="kicker">Mode C</p>
+        <h3>Voice</h3>
+        <p>Stand on the mark, face the treated desk wall, put the gobo behind you. The window and organ are then behind the mic’s null.</p>
+        <ol>
+          <li>Cardioid dynamic or condenser, 15–20 cm, slightly off-axis, pop filter.</li>
+          <li>Gobo behind the talker; curtain closed; door sealed.</li>
+          <li>Record 24-bit, 48–96 kHz; leave 12–18 dB of headroom.</li>
+          <li>For two voices, add a folding chair opposite the desk and a second mic; keep the centre line clear.</li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="table-wrap" style="margin-top:24px">
+      <table>
+        <thead><tr><th>Source</th><th>Starting mic</th><th>Where</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>Upright piano</b></td><td>2 × small-diaphragm condensers</td><td>1.2–1.5 m out, 1.3–1.5 m high, one treble / one bass</td><td>Check phase; if the soundboard is accessible, a close pair works for a tighter pop sound.</td></tr>
+          <tr><td><b>Hammond organ</b></td><td>DI + 1 room mic</td><td>DI at the organ; room mic 1 m from the speaker or bench</td><td>No Leslie. Print the rotary sim/IR; keep the room mic low in the mix.</td></tr>
+          <tr><td><b>Amp</b></td><td>Dynamic (SM57) or ribbon</td><td>2–5 cm off the grille, between centre and edge</td><td>Gobo between amp and piano; a second room mic at 1.5 m only if the room sound is good.</td></tr>
+          <tr><td><b>Voice</b></td><td>Cardioid dynamic or large-diaphragm condenser</td><td>Mark at 1.8 × 2.2 m; 15–20 cm from the mouth</td><td>Face the front wall; gobo behind; close the curtain; avoid the desk reflection.</td></tr>
+          <tr><td><b>Room / ambience</b></td><td>Mono ribbon or condenser <em>(optional)</em></td><td>2 m from the source, 1.5 m high</td><td>Useful on piano and organ; keep it phase-aligned or delay it deliberately.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure" style="margin-top:24px">
+      <p class="kicker" style="margin-bottom:12px">Signal flow</p>
+      <div class="flow">
+        <div class="flow-col">
+          <span class="flow-label">Sources</span>
+          <span class="flow-node">Piano mics</span>
+          <span class="flow-node">Organ DI</span>
+          <span class="flow-node">Amp mics</span>
+          <span class="flow-node">Voice mic</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-col">
+          <span class="flow-label">Desk</span>
+          <span class="flow-node">Interface · 8 inputs</span>
+          <span class="flow-node">Computer / DAW</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-col">
+          <span class="flow-label">Out</span>
+          <span class="flow-node">Monitors</span>
+          <span class="flow-node">Headphones</span>
+        </div>
+      </div>
+      <p style="margin:14px 0 0;font-size:12px;color:var(--muted)">Run a snake along the east wall to the organ and amp dock. Keep power and audio separated, label inputs 1–8, and use one outlet for the desk to avoid ground loops.</p>
+    </div>
+  </div>
+</section>
+<section id="build">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">07 · Build &amp; budget</p>
+        <h2>Three weekends,<br>in this order.</h2>
+      </div>
+      <p>Do not buy all the treatment at once. Measure, add the bass traps, measure again, then move forward. The order below gets the biggest acoustic return first and keeps the room usable between sessions.</p>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3 style="font-family:var(--display);font-size:24px;font-weight:500;margin:0 0 12px">Build order</h3>
+        <ol class="note-list" style="list-style:none;counter-reset:b">
+          <li><b>Weekend 1 — measure and seal.</b> Mark the desk, ears and speakers with tape. Seal the door, hang the curtain, lay the rug, fit the secondary glazing if needed. Sit and listen before buying panels.</li>
+          <li><b>Weekend 2 — bass and front.</b> Build and install T1 corner traps, then T2 behind the monitors and T3 cloud. Measure after each step; move the speakers if the low end is uneven before adding more absorption.</li>
+          <li><b>Weekend 3 — reflections and instruments.</b> Add T4 side panels, T5 door panel, T9 rear panel. Set the piano, organ and amps on pads. Cable, label, test a piano take, an amp take and a voice take.</li>
+        </ol>
+        <div class="callout">
+          <span class="label">Buy this first</span>
+          <p>A measurement mic (UMIK-1) and REW. It costs less than two panels and prevents you from treating the wrong problem. Measure at the listening position, then at the rear wall and corners.</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--display);font-size:24px;font-weight:500;margin:0 0 12px">Power, climate, weight</h3>
+        <ul class="note-list">
+          <li><b>Power:</b> one outlet for the desk and interface; amps on a separate circuit if possible. Keep total draw modest, use an RCD, and never daisy-chain power strips across the door.</li>
+          <li><b>Cables:</b> audio along the walls, power on the other side of the room where you can. Cable ramp at the door; no cable across the walking path.</li>
+          <li><b>Piano climate:</b> 45–55% relative humidity, away from the window, radiator and direct sun. Let it settle 2–4 weeks before tuning.</li>
+          <li><b>Weight:</b> an upright is 200–300 kg. Upstairs, place it across the joists near a load-bearing wall; distribute the organ and amps; ask if unsure.</li>
+          <li><b>Ventilation and fire:</b> do not seal every vent. Use fire-rated seals on a fire door and keep the handle, vent and escape route clear.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:28px">
+      <table>
+        <thead><tr><th>Item</th><th>DIY / sourced</th><th>Pro / turnkey</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Measurement mic + REW</td><td class="price">€100–150</td><td class="price">€150–250</td><td>Do this first.</td></tr>
+          <tr><td>3 corner bass traps (T1)</td><td class="price">€150–300</td><td class="price">€600–900</td><td>Superchunks; the biggest low-end win.</td></tr>
+          <tr><td>4 panels: front + sides (T2, T4)</td><td class="price">€160–320</td><td class="price">€560–900</td><td>10 cm mineral wool, 5 cm gap.</td></tr>
+          <tr><td>Cloud (T3)</td><td class="price">€70–140</td><td class="price">€300–500</td><td>Safety cable included.</td></tr>
+          <tr><td>Door panel + seals (T5)</td><td class="price">€80–200</td><td class="price">€250–450</td><td>Check fire rating.</td></tr>
+          <tr><td>Acoustic curtain (T6)</td><td class="price">€60–150</td><td class="price">€200–400</td><td>Heavy, floor-length.</td></tr>
+          <tr><td>Rug + underlay (T7)</td><td class="price">€80–200</td><td class="price">€200–400</td><td>2 × 2 m minimum.</td></tr>
+          <tr><td>2 mobile gobos (T8)</td><td class="price">€120–250</td><td class="price">€400–700</td><td>Wheels, not handles.</td></tr>
+          <tr><td>Rear panel (T9)</td><td class="price">€40–80</td><td class="price">€150–300</td><td>Above the organ.</td></tr>
+          <tr><td>Stands + isolation pads</td><td class="price">€150–300</td><td class="price">€300–500</td><td>Monitors, amps, piano, organ.</td></tr>
+          <tr><td>Removable secondary glazing</td><td class="price">€200–500</td><td class="price">€500–900</td><td>Only if the window is a weak path.</td></tr>
+          <tr><td><b>Total, excluding room-within-room</b></td><td class="price"><b>€1,200–2,600</b></td><td class="price"><b>€3,600–6,100</b></td><td>Indicative, Italy 2026; get local quotes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split" style="margin-top:24px">
+      <div class="figure">
+        <p class="kicker" style="margin-bottom:8px">Skip these</p>
+        <ul class="note-list">
+          <li><b>Foam pyramids and egg crates.</b> Highs only, fire risk, and they make a room sound dull rather than controlled.</li>
+          <li><b>Thin corner blocks.</b> 5 cm foam will not touch a 37 Hz mode; even 40 cm porous traps only help, they do not solve it.</li>
+          <li><b>“Soundproofing paint” and MLV without sealing.</b> Mass without airtightness leaks sound like a sieve.</li>
+          <li><b>Wall-to-wall carpet.</b> Kills the top end, leaves the bass, and makes the piano sound like it is in a cupboard.</li>
+        </ul>
+      </div>
+      <div class="figure">
+        <p class="kicker" style="margin-bottom:8px">The one-sentence version</p>
+        <p style="font-family:var(--display);font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:6px 0 10px">Put the desk on the short wall, the instruments on the perimeter, the bass traps in the corners, and the money into the door and window before the foam.</p>
+        <p style="margin:0;font-size:12px;color:var(--muted)">Then measure. The room will tell you what it needs next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footerAssumptions"><strong>Assumptions:</strong> 3.6 × 4.6 × 2.5 m; door on the rear-left short wall; window on the right long wall, rear half; upright piano 1.5 × 0.65 m; Hammond 1.1 × 0.7 m, no Leslie. If your measurements differ, edit them above or drag the plan — the sequence of zones stays the same. This is a layout study, not structural, fire or electrical advice; check the lease, floor loading and local regulations before building.</p>
+    <p style="white-space:nowrap">Home studio · layout study 01</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'homeStudioPlan.v1';
+  var DEFAULT = {
+    v: 1,
+    room: { w: 3.6, l: 4.6, h: 2.5 },
+    mix: { wall: 'front', shape: 'rect', corner: 'start', offset: 1.0, deskW: 1.6, deskD: 0.75, spread: 1.2, earDistance: 1.5 },
+    door: { wall: 'rear', offset: 0.25, width: 0.9, hinge: 'start' },
+    window: { wall: 'right', offset: 1.6, width: 1.5, sill: 0.9, height: 1.2 },
+    heater: { wall: 'right', offset: 1.7, width: 1.2, depth: 0.12 },
+    rug: { x: 0.8, y: 1.3, w: 2, d: 2 },
+    piano: { x: 0, y: 2.0, w: 0.65, d: 1.5 },
+    organ: { x: 2.4, y: 3.9, w: 1.1, d: 0.7 },
+    amps: [
+      { x: 2.9, y: 1.65, w: 0.4, d: 0.55 },
+      { x: 2.9, y: 2.3, w: 0.4, d: 0.55 }
+    ],
+    gobo: { x: 1.35, y: 2.9, w: 0.9, d: 0.12 },
+    voice: { x: 1.8, y: 2.4 }
+  };
+
+  var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var fmt = function (n, d) {
+    d = d == null ? 2 : d;
+    var s = Number(n).toFixed(d);
+    s = s.replace(/\.?0+$/, '');
+    return s === '' || s === '-' ? '0' : s;
+  };
+  var round2 = function (n) { return Math.round(n * 100) / 100; };
+  var rn = function (n) { return Math.round(n * 10) / 10; };
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return clone(DEFAULT);
+      var saved = JSON.parse(raw);
+      if (!saved || saved.v !== 1) return clone(DEFAULT);
+      var s = clone(DEFAULT);
+      ['room', 'mix', 'door', 'window', 'heater', 'rug', 'piano', 'organ', 'gobo', 'voice'].forEach(function (k) {
+        if (saved[k] && typeof saved[k] === 'object') Object.assign(s[k], saved[k]);
+      });
+      if (Array.isArray(saved.amps) && saved.amps.length) {
+        s.amps = s.amps.map(function (a, i) { return Object.assign({}, a, saved.amps[i] || {}); });
+      }
+      if (saved.mix) {
+        if (saved.mix.wall == null) s.mix.wall = saved.mix.flip ? 'rear' : 'front';
+        if (saved.mix.offset == null && isFinite(saved.mix.x)) s.mix.offset = saved.mix.x;
+        if (saved.mix.earDistance == null && isFinite(saved.mix.earOffset)) s.mix.earDistance = (saved.mix.y || 0.08) + saved.mix.earOffset;
+      }
+      s.v = 1;
+      return s;
+    } catch (e) {
+      return clone(DEFAULT);
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* file:// or private mode */ }
+  }
+
+  var state = loadState();
+  var selected = null;
+  var drag = null;
+  var planSvg = $('planSvg');
+  var elevSvg = $('elevSvg');
+  var X, Y, P, view;
+
+  function wallGeom(wall) {
+    var W = state.room.w, L = state.room.l;
+    if (wall === 'front') return { len: W, ox: 0, oy: 0, tx: 1, ty: 0, nx: 0, ny: 1 };
+    if (wall === 'rear') return { len: W, ox: 0, oy: L, tx: 1, ty: 0, nx: 0, ny: -1 };
+    if (wall === 'left') return { len: L, ox: 0, oy: 0, tx: 0, ty: 1, nx: 1, ny: 0 };
+    return { len: L, ox: W, oy: 0, tx: 0, ty: 1, nx: -1, ny: 0 };
+  }
+
+  function wallLen(wall) { return (wall === 'front' || wall === 'rear') ? state.room.w : state.room.l; }
+  function wallName(wall) { return wall.charAt(0).toUpperCase() + wall.slice(1); }
+  function cornerName(wall) { return (wall === 'front' || wall === 'rear') ? 'left corner' : 'front corner'; }
+  function cornerLabel(wall, corner) {
+    if (wall === 'front' || wall === 'rear') return corner === 'end' ? 'right corner' : 'left corner';
+    return corner === 'end' ? 'rear corner' : 'front corner';
+  }
+
+  function oppositeWall(wall) {
+    return wall === 'front' ? 'rear' : wall === 'rear' ? 'front' : wall === 'left' ? 'right' : 'left';
+  }
+  function wallDepth(wall) { return (wall === 'front' || wall === 'rear') ? state.room.l : state.room.w; }
+  function deskShape() { return state.mix.shape === 'tri' ? 'tri' : 'rect'; }
+  function l2w(fr, u, v) {
+    return { x: fr.ox + fr.tx * u + fr.nx * v, y: fr.oy + fr.ty * u + fr.ny * v };
+  }
+  function w2u(fr, x, y) { return (x - fr.ox) * fr.tx + (y - fr.oy) * fr.ty; }
+  function w2v(fr, x, y) { return (x - fr.ox) * fr.nx + (y - fr.oy) * fr.ny; }
+  function bboxPts(pts) {
+    var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; });
+    var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+    return { x: x0, y: y0, w: Math.max.apply(null, xs) - x0, h: Math.max.apply(null, ys) - y0 };
+  }
+  function expandBox(b, m) {
+    return { x: b.x - m, y: b.y - m, w: b.w + m * 2, h: b.h + m * 2 };
+  }
+  function localBox(fr, u0, u1, v0, v1) {
+    return bboxPts([l2w(fr, u0, v0), l2w(fr, u1, v0), l2w(fr, u1, v1), l2w(fr, u0, v1)]);
+  }
+  function unitVec(v) {
+    var l = Math.sqrt(v.x * v.x + v.y * v.y) || 1;
+    return { x: v.x / l, y: v.y / l };
+  }
+  function angleOf(f) { return Math.atan2(-f.x, f.y) * 180 / Math.PI; }
+
+  function mixLayout() {
+    return deskShape() === 'tri' ? triLayout() : rectLayout();
+  }
+
+  function rectLayout() {
+    var m = state.mix, fr = wallGeom(m.wall), gap = 0.08;
+    var len = fr.len, depth = wallDepth(m.wall);
+    var o = clamp(m.offset, 0, Math.max(0, len - m.deskW));
+    var c = o + m.deskW / 2;
+    var earsV = clamp(m.earDistance, 0.6, Math.max(0.7, depth - 0.4));
+    var monV = gap + 0.37;
+    var poly = [l2w(fr, o, gap), l2w(fr, o + m.deskW, gap), l2w(fr, o + m.deskW, gap + m.deskD), l2w(fr, o, gap + m.deskD)];
+    var tang = { x: fr.tx, y: fr.ty }, nrm = { x: fr.nx, y: fr.ny };
+    var monU = [c - m.spread / 2, c + m.spread / 2];
+    var mon = monU.map(function (u) {
+      var dir = u < c ? 1 : -1;
+      var f = unitVec({
+        x: nrm.x * Math.cos(0.21) + tang.x * Math.sin(0.21) * dir,
+        y: nrm.y * Math.cos(0.21) + tang.y * Math.sin(0.21) * dir
+      });
+      var p = l2w(fr, u, monV);
+      return { x: p.x, y: p.y, angle: angleOf(f) };
+    });
+    var ear = l2w(fr, c, earsV);
+    var chair = l2w(fr, c, earsV + 0.18);
+    var cloudW = Math.min(1.6, m.deskW + 0.4);
+    var cloudD = Math.min(1.2, Math.max(0.6, earsV));
+    var cloud = localBox(fr, c - cloudW / 2, c + cloudW / 2, gap + 0.04, gap + 0.04 + cloudD);
+    var absFront = [
+      localBox(fr, monU[0] - 0.3, monU[0] + 0.3, 0, 0.1),
+      localBox(fr, monU[1] - 0.3, monU[1] + 0.3, 0, 0.1)
+    ];
+    var absSide = [
+      localBox(fr, 0, 0.1, earsV - 0.3, earsV + 0.3),
+      localBox(fr, len - 0.1, len, earsV - 0.3, earsV + 0.3)
+    ];
+    var bounds = bboxPts(poly.concat([ear, chair, { x: mon[0].x, y: mon[0].y }, { x: mon[1].x, y: mon[1].y }]));
+    return {
+      shape: 'rect', wall: m.wall, frame: fr, gap: gap,
+      deskPoly: poly, deskBox: bboxPts(poly), label: l2w(fr, c, gap + m.deskD / 2),
+      mon: mon, ear: ear, chair: chair, cloud: cloud, absFront: absFront, absSide: absSide,
+      deskSpan: [o, o + m.deskW], monU: [w2u(fr, mon[0].x, mon[0].y), w2u(fr, mon[1].x, mon[1].y)],
+      earU: c, monV: monV, earV: earsV, back: nrm, tangent: tang,
+      spread: m.spread, earsFromWall: earsV, earsFromDesk: Math.max(0, earsV - gap),
+      bounds: expandBox(bounds, 0.12)
+    };
+  }
+
+  function triLayout() {
+    var m = state.mix, fr = wallGeom(m.wall), gap = 0.08;
+    var len = fr.len;
+    var sign = m.corner === 'end' ? -1 : 1;
+    var cu = m.corner === 'end' ? len - gap : gap;
+    var C = l2w(fr, cu, gap);
+    var a = { x: fr.tx * sign, y: fr.ty * sign };
+    var b = { x: fr.nx, y: fr.ny };
+    var A = m.deskW, B = m.deskD;
+    var P = { x: C.x + a.x * A, y: C.y + a.y * A };
+    var Q = { x: C.x + b.x * B, y: C.y + b.y * B };
+    var poly = [C, P, Q];
+    var M = { x: (P.x + Q.x) / 2, y: (P.y + Q.y) / 2 };
+    var hv = { x: Q.x - P.x, y: Q.y - P.y };
+    var hlen = Math.sqrt(hv.x * hv.x + hv.y * hv.y) || 1;
+    var hdir = { x: hv.x / hlen, y: hv.y / hlen };
+    var med = { x: M.x - C.x, y: M.y - C.y };
+    var perp = { x: -hdir.y, y: hdir.x };
+    if (perp.x * med.x + perp.y * med.y < 0) { perp.x = -perp.x; perp.y = -perp.y; }
+    var spread = Math.min(m.spread, Math.max(0.45, hlen - 0.25));
+    var margin = 0.16;
+    var wantGap = (m.earDistance - gap - B / 2) * hlen / Math.max(0.001, A);
+    var maxGap = Math.min(
+      (len - margin - gap - A / 2) * hlen / Math.max(0.001, B),
+      (wallDepth(m.wall) - margin - gap - B / 2) * hlen / Math.max(0.001, A)
+    );
+    var eGap = clamp(wantGap, 0.3, Math.max(0.3, maxGap));
+    var M0 = { x: M.x - hdir.x * spread / 2, y: M.y - hdir.y * spread / 2 };
+    var M1 = { x: M.x + hdir.x * spread / 2, y: M.y + hdir.y * spread / 2 };
+    var f0 = unitVec({ x: perp.x * Math.cos(0.21) + hdir.x * Math.sin(0.21), y: perp.y * Math.cos(0.21) + hdir.y * Math.sin(0.21) });
+    var f1 = unitVec({ x: perp.x * Math.cos(0.21) - hdir.x * Math.sin(0.21), y: perp.y * Math.cos(0.21) - hdir.y * Math.sin(0.21) });
+    var ear = { x: M.x + perp.x * eGap, y: M.y + perp.y * eGap };
+    var chair = { x: ear.x + perp.x * 0.18, y: ear.y + perp.y * 0.18 };
+    var cen = { x: (C.x + P.x + Q.x) / 3, y: (C.y + P.y + Q.y) / 3 };
+    var label = { x: C.x + (cen.x - C.x) * 0.62, y: C.y + (cen.y - C.y) * 0.62 };
+    var cc = { x: (M.x + ear.x) / 2, y: (M.y + ear.y) / 2 };
+    var cloudW = Math.min(1.6, Math.max(0.9, hlen + 0.25));
+    var cloudH = Math.min(1.2, Math.max(0.6, eGap * 0.75));
+    var cloud = { x: cc.x - cloudW / 2, y: cc.y - cloudH / 2, w: cloudW, h: cloudH };
+    var uPrim = cu + sign * A * 0.45;
+    var absFront = [localBox(fr, uPrim - 0.3, uPrim + 0.3, 0, 0.1)];
+    var sideU0 = m.corner === 'end' ? len - 0.1 : 0;
+    var sideU1 = m.corner === 'end' ? len : 0.1;
+    var vAdj = gap + B * 0.45;
+    var absSide = [localBox(fr, sideU0, sideU1, vAdj - 0.3, vAdj + 0.3)];
+    var bounds = bboxPts([C, P, Q, ear, chair, M0, M1]);
+    return {
+      shape: 'tri', wall: m.wall, corner: m.corner, frame: fr, gap: gap,
+      deskPoly: poly, deskBox: bboxPts(poly), label: label,
+      mon: [{ x: M0.x, y: M0.y, angle: angleOf(f0) }, { x: M1.x, y: M1.y, angle: angleOf(f1) }],
+      ear: ear, chair: chair, cloud: cloud, absFront: absFront, absSide: absSide,
+      deskSpan: [Math.min(cu, cu + sign * A), Math.max(cu, cu + sign * A)],
+      monU: [w2u(fr, M0.x, M0.y), w2u(fr, M1.x, M1.y)],
+      earU: w2u(fr, ear.x, ear.y), monV: w2v(fr, M.x, M.y), earV: w2v(fr, ear.x, ear.y),
+      back: perp, tangent: { x: hdir.x, y: hdir.y },
+      spread: spread, earsFromWall: Math.abs(w2v(fr, ear.x, ear.y)), earsFromDesk: eGap,
+      legA: A, legB: B, hlen: hlen,
+      bounds: expandBox(bounds, 0.15)
+    };
+  }
+
+  function applyConstraints() {
+    var W = clamp(state.room.w, 2.4, 8);
+    var L = clamp(state.room.l, 2.4, 8);
+    var H = clamp(state.room.h, 2.2, 4);
+    state.room = { w: W, l: L, h: H };
+
+    var m = state.mix;
+    m.wall = ['front', 'rear', 'left', 'right'].indexOf(m.wall) >= 0 ? m.wall : 'front';
+    m.shape = m.shape === 'tri' ? 'tri' : 'rect';
+    m.corner = m.corner === 'end' ? 'end' : 'start';
+    var len = wallLen(m.wall), depth = wallDepth(m.wall);
+    m.deskW = clamp(m.deskW, 0.6, Math.max(0.6, len - 0.16));
+    m.deskD = clamp(m.deskD, 0.4, Math.max(0.4, depth - 0.16));
+    if (m.shape === 'tri') {
+      m.spread = clamp(m.spread, 0.4, Math.max(0.45, Math.sqrt(m.deskW * m.deskW + m.deskD * m.deskD) - 0.3));
+      m.earDistance = clamp(m.earDistance, 0.6, Math.max(0.7, Math.min(W, L) - 0.4));
+    } else {
+      m.spread = clamp(m.spread, 0.5, Math.max(0.5, Math.min(2.4, len - 0.3)));
+      m.earDistance = clamp(m.earDistance, 0.6, Math.max(0.7, depth - 0.5));
+    }
+    m.offset = clamp(m.offset, 0.05, Math.max(0.05, len - m.deskW - 0.05));
+
+    ['door', 'window', 'heater'].forEach(function (k) {
+      var o = state[k], len = wallLen(o.wall);
+      if (k === 'door') {
+        o.width = clamp(o.width, 0.6, Math.min(1.4, len - 0.1));
+        o.hinge = o.hinge === 'end' ? 'end' : 'start';
+      } else if (k === 'window') {
+        o.width = clamp(o.width, 0.4, Math.min(4, len - 0.2));
+        o.sill = clamp(o.sill, 0, Math.max(0, H - 0.3));
+        o.height = clamp(o.height, 0.3, Math.max(0.3, H - o.sill));
+      } else {
+        o.width = clamp(o.width, 0.3, Math.min(3, len - 0.1));
+        o.depth = clamp(o.depth, 0.06, 0.3);
+      }
+      o.offset = clamp(o.offset, 0.05, Math.max(0.05, len - o.width - 0.05));
+    });
+
+    [state.rug, state.piano, state.organ, state.gobo].concat(state.amps).forEach(function (b) {
+      b.w = clamp(b.w, 0.15, W);
+      b.d = clamp(b.d, 0.1, L);
+      b.x = clamp(b.x, 0, W - b.w);
+      b.y = clamp(b.y, 0, L - b.d);
+    });
+    state.voice.x = clamp(state.voice.x, 0, W);
+    state.voice.y = clamp(state.voice.y, 0, L);
+  }
+
+  function reflowRoom(oldW, oldL) {
+    var W = state.room.w, L = state.room.l;
+    [state.piano, state.organ, state.rug, state.gobo].concat(state.amps).forEach(function (b) {
+      var nearLeft = b.x < 0.2;
+      var nearRight = b.x + b.w > oldW - 0.2;
+      var nearFront = b.y < 0.2;
+      var nearRear = b.y + b.d > oldL - 0.2;
+      if (nearLeft) b.x = 0;
+      else if (nearRight) b.x = W - b.w;
+      if (nearFront) b.y = 0;
+      else if (nearRear) b.y = L - b.d;
+    });
+
+    var m = state.mix;
+    var mlen = wallLen(m.wall);
+    var mid = m.offset + m.deskW / 2;
+    if (Math.abs(mid - oldW / 2) < 0.3 || Math.abs(mid - oldL / 2) < 0.3) m.offset = (mlen - m.deskW) / 2;
+    m.offset = clamp(m.offset, 0.05, Math.max(0.05, mlen - m.deskW - 0.05));
+
+    if (Math.abs((state.rug.x + state.rug.w / 2) - oldW / 2) < 0.3) state.rug.x = (W - state.rug.w) / 2;
+    if (Math.abs((state.rug.y + state.rug.d / 2) - oldL / 2) < 0.3) state.rug.y = (L - state.rug.d) / 2;
+  }
+
+  function openingPoly(wall, a, b, fill, stroke) {
+    var g = wallGeom(wall);
+    var p1x = X(g.ox + g.tx * a), p1y = Y(g.oy + g.ty * a);
+    var p2x = X(g.ox + g.tx * b), p2y = Y(g.oy + g.ty * b);
+    var inside = 2, thick = 16;
+    var pts = [
+      [p1x + g.nx * inside, p1y + g.ny * inside],
+      [p2x + g.nx * inside, p2y + g.ny * inside],
+      [p2x - g.nx * thick, p2y - g.ny * thick],
+      [p1x - g.nx * thick, p1y - g.ny * thick]
+    ].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    return '<polygon points="' + pts + '" fill="' + fill + '" stroke="' + (stroke || 'none') + '" stroke-width="1"/>';
+  }
+
+  function stripIn(wall, a, b, thick, fill, stroke, dash) {
+    var g = wallGeom(wall);
+    var p1x = X(g.ox + g.tx * a), p1y = Y(g.oy + g.ty * a);
+    var p2x = X(g.ox + g.tx * b), p2y = Y(g.oy + g.ty * b);
+    var o1 = 2, o2 = 2 + thick;
+    var pts = [
+      [p1x + g.nx * o1, p1y + g.ny * o1],
+      [p2x + g.nx * o1, p2y + g.ny * o1],
+      [p2x + g.nx * o2, p2y + g.ny * o2],
+      [p1x + g.nx * o2, p1y + g.ny * o2]
+    ].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    return '<polygon points="' + pts + '" fill="' + fill + '" stroke="' + (stroke || 'none') + '" stroke-width="1"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  }
+
+  function arcPoints(cx, cy, r, a1, a2) {
+    var da = a2 - a1;
+    while (da > Math.PI) da -= Math.PI * 2;
+    while (da < -Math.PI) da += Math.PI * 2;
+    var pts = [];
+    for (var i = 0; i <= 18; i++) {
+      var a = a1 + da * i / 18;
+      pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
+    }
+    return pts.join(' ');
+  }
+
+  function doorSVG() {
+    var d = state.door, g = wallGeom(d.wall);
+    var far = d.hinge === 'end';
+    var hingeAt = far ? d.offset + d.width : d.offset;
+    var jambAt = far ? d.offset : d.offset + d.width;
+    var hx = X(g.ox + g.tx * hingeAt), hy = Y(g.oy + g.ty * hingeAt);
+    var jx = X(g.ox + g.tx * jambAt), jy = Y(g.oy + g.ty * jambAt);
+    var r = P(d.width);
+    var tx = hx + g.nx * r, ty = hy + g.ny * r;
+    var a1 = Math.atan2(jy - hy, jx - hx);
+    var a2 = Math.atan2(ty - hy, tx - hx);
+    var handleX = hx + (tx - hx) * 0.78 + g.tx * (far ? -4 : 4);
+    var handleY = hy + (ty - hy) * 0.78 + g.ty * (far ? -4 : 4);
+    return '<g pointer-events="none">' +
+      '<polyline points="' + arcPoints(hx, hy, r, a1, a2) + '" fill="none" stroke="#8d8273" stroke-width="1" stroke-dasharray="4 4"/>' +
+      '<line x1="' + hx.toFixed(1) + '" y1="' + hy.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="#a8452d" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="' + hx.toFixed(1) + '" y1="' + hy.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="#fbf8f1" stroke-width="1" stroke-dasharray="3 4"/>' +
+      '<circle cx="' + handleX.toFixed(1) + '" cy="' + handleY.toFixed(1) + '" r="2.6" fill="#fbf8f1" stroke="#712c1c" stroke-width=".8"/>' +
+      '</g>';
+  }
+
+  function windowSVG() {
+    var w = state.window, g = wallGeom(w.wall);
+    var out = openingPoly(w.wall, w.offset, w.offset + w.width, '#d9eaec', '#2a2621');
+    var lines = '';
+    [4, 8, 12].forEach(function (o) {
+      var p1x = X(g.ox + g.tx * w.offset) - g.nx * o;
+      var p1y = Y(g.oy + g.ty * w.offset) - g.ny * o;
+      var p2x = X(g.ox + g.tx * (w.offset + w.width)) - g.nx * o;
+      var p2y = Y(g.oy + g.ty * (w.offset + w.width)) - g.ny * o;
+      lines += '<line x1="' + p1x.toFixed(1) + '" y1="' + p1y.toFixed(1) + '" x2="' + p2x.toFixed(1) + '" y2="' + p2y.toFixed(1) + '" stroke="#4c858c" stroke-width="' + (o === 8 ? 1.3 : 1) + '"/>';
+    });
+    return '<g pointer-events="none">' + out + lines + '</g>';
+  }
+
+  function openingDim(wall, a, b, text) {
+    var g = wallGeom(wall);
+    var p1x = X(g.ox + g.tx * a) - g.nx * 26;
+    var p1y = Y(g.oy + g.ty * a) - g.ny * 26;
+    var p2x = X(g.ox + g.tx * b) - g.nx * 26;
+    var p2y = Y(g.oy + g.ty * b) - g.ny * 26;
+    var t1x = p1x - g.nx * 5, t1y = p1y - g.ny * 5;
+    var t2x = p1x + g.nx * 5, t2y = p1y + g.ny * 5;
+    var t3x = p2x - g.nx * 5, t3y = p2y - g.ny * 5;
+    var t4x = p2x + g.nx * 5, t4y = p2y + g.ny * 5;
+    var mx = (p1x + p2x) / 2, my = (p1y + p2y) / 2;
+    var label, lx = mx, ly = my;
+    if (wall === 'front') { ly = my - 8; }
+    else if (wall === 'rear') { ly = my + 14; }
+    else if (wall === 'left') { lx = mx - 8; }
+    else { lx = mx + 14; }
+    var rotate = (wall === 'left' || wall === 'right') ? ' transform="rotate(-90 ' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ')"' : '';
+    return '<g fill="none" stroke="#8d8273" stroke-width=".8">' +
+      '<path d="M' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) + 'H' + p2x.toFixed(1) + '"/>' +
+      '<path d="M' + t1x.toFixed(1) + ' ' + t1y.toFixed(1) + 'H' + t2x.toFixed(1) + '"/>' +
+      '<path d="M' + t3x.toFixed(1) + ' ' + t3y.toFixed(1) + 'H' + t4x.toFixed(1) + '"/>' +
+      '</g>' +
+      '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-family="\'SFMono-Regular\',Menlo,monospace" font-size="8.5" letter-spacing=".05em" fill="#6e675d"' + rotate + '>' + text + '</text>';
+  }
+
+  function heaterBox() {
+    var h = state.heater, W = state.room.w, L = state.room.l;
+    if (h.wall === 'left' || h.wall === 'right') {
+      return { x: h.wall === 'left' ? 0 : W - h.depth, y: h.offset, w: h.depth, d: h.width };
+    }
+    return { x: h.offset, y: h.wall === 'front' ? 0 : L - h.depth, w: h.width, d: h.depth };
+  }
+
+  function heaterSVG() {
+    var h = state.heater, b = heaterBox();
+    var x = X(b.x), y = Y(b.y), w = P(b.w), hh = P(b.d);
+    var vertical = (h.wall === 'left' || h.wall === 'right');
+    var fins = '';
+    for (var i = 1; i <= 7; i++) {
+      if (vertical) {
+        var fy = y + hh * i / 8;
+        fins += '<line x1="' + (x + 2) + '" y1="' + fy.toFixed(1) + '" x2="' + (x + w - 2) + '" y2="' + fy.toFixed(1) + '" stroke="#b9ad9b" stroke-width=".8"/>';
+      } else {
+        var fx = x + w * i / 8;
+        fins += '<line x1="' + fx.toFixed(1) + '" y1="' + (y + 2) + '" x2="' + fx.toFixed(1) + '" y2="' + (y + hh - 2) + '" stroke="#b9ad9b" stroke-width=".8"/>';
+      }
+    }
+    var label = '';
+    if (selected === 'heater') {
+      if (vertical) {
+        label = '<text x="' + (x - 6) + '" y="' + (y + hh / 2) + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="6.2" letter-spacing=".06em" fill="#6e675d" transform="rotate(-90 ' + (x - 6) + ' ' + (y + hh / 2) + ')">HEATER</text>';
+      } else {
+        label = '<text x="' + (x + w / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="6.2" letter-spacing=".06em" fill="#6e675d">HEATER</text>';
+      }
+    }
+    return '<g data-drag="heater">' +
+      '<rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="' + (w + 10) + '" height="' + (hh + 10) + '" fill="transparent"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="1" fill="#efe7d8" stroke="#6e675d" stroke-width="1"/>' +
+      fins + label + '</g>';
+  }
+
+  function pianoSVG() {
+    var b = state.piano;
+    var x = X(b.x), y = Y(b.y), w = P(b.w), h = P(b.d);
+    var keys = P(0.1);
+    var lx = x + w / 2 - 4, ly = y + h / 2;
+    var label = '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".04em" fill="#221f1b" transform="rotate(-90 ' + lx + ' ' + ly + ')">UPRIGHT PIANO</text>' +
+      '<text x="' + (lx + 12) + '" y="' + ly + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="6.4" letter-spacing=".04em" fill="#6e675d" transform="rotate(-90 ' + (lx + 12) + ' ' + ly + ')">1.5 × 0.65 m</text>';
+    return '<g data-drag="piano" filter="url(#soft)">' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#d9c3a0" stroke="#2a2621" stroke-width="1.2"/>' +
+      '<rect x="' + (x + w - keys) + '" y="' + y + '" width="' + keys + '" height="' + h + '" fill="#f4efe2" stroke="#2a2621" stroke-width=".8"/>' +
+      '<path d="M' + (x + w - keys + 4) + ' ' + (y + 10) + 'V' + (y + h - 10) + 'M' + (x + w - keys + 7) + ' ' + (y + 10) + 'V' + (y + h - 10) + '" stroke="#c9bda8" stroke-width=".6"/>' +
+      '<rect x="' + (x + 4) + '" y="' + (y + 8) + '" width="' + (w - keys - 8) + '" height="6" rx="1" fill="#c9b48f"/>' +
+      '<rect x="' + (x + 4) + '" y="' + (y + h - 14) + '" width="' + (w - keys - 8) + '" height="6" rx="1" fill="#c9b48f"/>' +
+      label + '</g>';
+  }
+
+  function organSVG() {
+    var b = state.organ;
+    var x = X(b.x), y = Y(b.y), w = P(b.w), h = P(b.d);
+    var rearHalf = b.y + b.d / 2 > state.room.l / 2;
+    var keysY = rearHalf ? y + 4 : y + h - 10;
+    var labelY = rearHalf ? y + h / 2 + 8 : y + h / 2 - 2;
+    var keys = '';
+    for (var i = 0; i < 10; i++) {
+      keys += '<rect x="' + (x + 6 + i * (w - 12) / 10).toFixed(1) + '" y="' + keysY + '" width="' + ((w - 12) / 12).toFixed(1) + '" height="5" fill="#8b7b63"/>';
+    }
+    return '<g data-drag="organ" filter="url(#soft)">' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#d9c3a0" stroke="#2a2621" stroke-width="1.2"/>' +
+      '<rect x="' + (x + 5) + '" y="' + (rearHalf ? y + 12 : y + h - 18) + '" width="' + (w - 10) + '" height="5" fill="#3d3a34"/>' +
+      '<rect x="' + (x + 5) + '" y="' + (rearHalf ? y + 19 : y + h - 25) + '" width="' + (w - 10) + '" height="5" fill="#3d3a34"/>' +
+      keys +
+      '<text x="' + (x + w / 2) + '" y="' + labelY + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="8.6" font-weight="700" fill="#221f1b">HAMMOND</text>' +
+      '<text x="' + (x + w / 2) + '" y="' + (labelY + 10) + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="6.2" fill="#6e675d">no Leslie</text>' +
+      '</g>';
+  }
+
+  function ampSVG(b, i) {
+    var x = X(b.x), y = Y(b.y), w = P(b.w), h = P(b.d);
+    var cx = x + w / 2, cy = y + h / 2;
+    return '<g data-drag="amp' + (i + 1) + '" filter="url(#soft)">' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#4a4640" stroke="#2a2621" stroke-width="1"/>' +
+      '<rect x="' + (x + 5) + '" y="' + (y + 6) + '" width="' + (w - 10) + '" height="' + (h - 12) + '" fill="#5d574e" stroke="#2f2b26" stroke-width=".8"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + Math.min(w, h) * 0.3 + '" fill="#2e2a25" stroke="#7c746a" stroke-width="1"/>' +
+      '<text x="' + (x - 5) + '" y="' + (cy + 2) + '" text-anchor="end" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="6.4" fill="#6e675d">AMP ' + (i + 1) + '</text>' +
+      '</g>';
+  }
+
+  function monitorSVG(cx, cy, angle) {
+    var px = X(cx), py = Y(cy);
+    return '<g transform="translate(' + px.toFixed(1) + ' ' + py.toFixed(1) + ') rotate(' + angle + ')">' +
+      '<rect x="' + (-P(0.1)).toFixed(1) + '" y="' + (-P(0.145)).toFixed(1) + '" width="' + P(0.2).toFixed(1) + '" height="' + P(0.29).toFixed(1) + '" rx="2" fill="#3d3a34" stroke="#1e1b17" stroke-width="1"/>' +
+      '<circle cx="0" cy="' + (-P(0.05)).toFixed(1) + '" r="' + P(0.03).toFixed(1) + '" fill="#b9b0a0"/>' +
+      '<circle cx="0" cy="' + P(0.06).toFixed(1) + '" r="' + P(0.045).toFixed(1) + '" fill="#2a2722" stroke="#77706a" stroke-width="1"/>' +
+      '</g>';
+  }
+
+  function boxRectSVG(r, fill, stroke, dash, op) {
+    return '<rect x="' + rn(X(r.x)) + '" y="' + rn(Y(r.y)) + '" width="' + rn(P(r.w)) + '" height="' + rn(P(r.h)) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : '') + (op != null ? ' opacity="' + op + '"' : '') + '/>';
+  }
+
+  function mixSVG() {
+    var m = state.mix;
+    var L = mixLayout();
+    var desk = '';
+    if (L.shape === 'rect') {
+      var b = L.deskBox;
+      var dx = X(b.x), dy = Y(b.y), dw = P(b.w), dh = P(b.h);
+      var sb = localBox(L.frame, L.earU - 0.25, L.earU + 0.25, L.gap + 0.1, L.gap + 0.17);
+      var stand = localBox(L.frame, L.earU - 0.03, L.earU + 0.03, L.gap + 0.17, L.gap + 0.28);
+      var legL = l2w(L.frame, L.earU - (m.deskW / 2 - 0.14), L.gap + m.deskD - 0.1);
+      var legR = l2w(L.frame, L.earU + (m.deskW / 2 - 0.14), L.gap + m.deskD - 0.1);
+      desk = '<g data-drag="mix" filter="url(#soft)">' +
+        '<rect x="' + dx + '" y="' + dy + '" width="' + dw + '" height="' + dh + '" rx="3" fill="#e5d2ad" stroke="#2a2621" stroke-width="1.2"/>' +
+        '<rect x="' + (dx + 8) + '" y="' + (dy + 8) + '" width="' + (dw - 16) + '" height="' + (dh - 16) + '" rx="2" fill="#ecdcc0" stroke="#c8b28c" stroke-width=".8"/>' +
+        boxRectSVG(sb, '#3a342c', 'none') +
+        boxRectSVG(stand, '#6e675d', 'none') +
+        '<circle cx="' + rn(X(legL.x)) + '" cy="' + rn(Y(legL.y)) + '" r="2.5" fill="#8b7b63"/>' +
+        '<circle cx="' + rn(X(legR.x)) + '" cy="' + rn(Y(legR.y)) + '" r="2.5" fill="#8b7b63"/>' +
+        '</g>';
+    } else {
+      var pts = L.deskPoly.map(function (p) { return rn(X(p.x)) + ',' + rn(Y(p.y)); }).join(' ');
+      var cen = {
+        x: (L.deskPoly[0].x + L.deskPoly[1].x + L.deskPoly[2].x) / 3,
+        y: (L.deskPoly[0].y + L.deskPoly[1].y + L.deskPoly[2].y) / 3
+      };
+      var ipts = L.deskPoly.map(function (p) {
+        return rn(X(cen.x + (p.x - cen.x) * 0.84)) + ',' + rn(Y(cen.y + (p.y - cen.y) * 0.84));
+      }).join(' ');
+      var hmid = { x: (L.deskPoly[1].x + L.deskPoly[2].x) / 2, y: (L.deskPoly[1].y + L.deskPoly[2].y) / 2 };
+      var bar = { x: hmid.x - L.back.x * 0.11, y: hmid.y - L.back.y * 0.11 };
+      var ang = Math.atan2(L.tangent.y, L.tangent.x) * 180 / Math.PI;
+      desk = '<g data-drag="mix" filter="url(#soft)">' +
+        '<polygon points="' + pts + '" fill="#e5d2ad" stroke="#2a2621" stroke-width="1.2"/>' +
+        '<polygon points="' + ipts + '" fill="#ecdcc0" stroke="#c8b28c" stroke-width=".8"/>' +
+        '<g transform="rotate(' + rn(ang) + ' ' + rn(X(bar.x)) + ' ' + rn(Y(bar.y)) + ')">' +
+        '<rect x="' + rn(X(bar.x) - P(0.25)) + '" y="' + rn(Y(bar.y) - 3.5) + '" width="' + rn(P(0.5)) + '" height="7" rx="2" fill="#3a342c"/>' +
+        '</g></g>';
+    }
+    var monitors = L.mon.map(function (mm) { return monitorSVG(mm.x, mm.y, mm.angle); }).join('');
+    var ch = L.chair, back = L.back, side = { x: -back.y, y: back.x };
+    var cs0 = { x: ch.x + back.x * 0.15 - side.x * 0.17, y: ch.y + back.y * 0.15 - side.y * 0.17 };
+    var cs1 = { x: ch.x + back.x * 0.15 + side.x * 0.17, y: ch.y + back.y * 0.15 + side.y * 0.17 };
+    var cctl = { x: ch.x + back.x * 0.27, y: ch.y + back.y * 0.27 };
+    var chair = '<g data-drag="mix">' +
+      '<circle cx="' + rn(X(ch.x)) + '" cy="' + rn(Y(ch.y)) + '" r="' + rn(P(0.18)) + '" fill="#d8c8ad" stroke="#2a2621" stroke-width="1.2"/>' +
+      '<path d="M' + rn(X(cs0.x)) + ' ' + rn(Y(cs0.y)) + ' Q' + rn(X(cctl.x)) + ' ' + rn(Y(cctl.y)) + ' ' + rn(X(cs1.x)) + ' ' + rn(Y(cs1.y)) + '" fill="none" stroke="#2a2621" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M' + rn(X(ch.x - side.x * 0.12)) + ' ' + rn(Y(ch.y - side.y * 0.12)) + ' L' + rn(X(ch.x + side.x * 0.12)) + ' ' + rn(Y(ch.y + side.y * 0.12)) + '" stroke="#b49a72" stroke-width="1.2"/>' +
+      '</g>';
+    var e = L.ear, m0 = L.mon[0], m1 = L.mon[1];
+    var midMon = { x: (m0.x + m1.x) / 2, y: (m0.y + m1.y) / 2 };
+    var overlay = '<g class="mix-overlay" pointer-events="none">' +
+      '<g fill="none" stroke="#2d5f61" stroke-width="1" stroke-dasharray="4 4" opacity=".85">' +
+      '<path d="M' + rn(X(m0.x)) + ' ' + rn(Y(m0.y)) + ' L' + rn(X(e.x)) + ' ' + rn(Y(e.y)) + '"/>' +
+      '<path d="M' + rn(X(m1.x)) + ' ' + rn(Y(m1.y)) + ' L' + rn(X(e.x)) + ' ' + rn(Y(e.y)) + '"/>' +
+      '<path d="M' + rn(X(m0.x)) + ' ' + rn(Y(m0.y)) + ' L' + rn(X(m1.x)) + ' ' + rn(Y(m1.y)) + '"/>' +
+      '<path d="M' + rn(X(midMon.x)) + ' ' + rn(Y(midMon.y)) + ' L' + rn(X(e.x)) + ' ' + rn(Y(e.y)) + '" opacity=".35"/>' +
+      '</g>' +
+      '<circle cx="' + rn(X(e.x)) + '" cy="' + rn(Y(e.y)) + '" r="6" fill="#fbf8f1" stroke="#2d5f61" stroke-width="1.5"/>' +
+      '<path d="M' + rn(X(e.x) - 12) + ' ' + rn(Y(e.y)) + ' H' + rn(X(e.x) + 12) + ' M' + rn(X(e.x)) + ' ' + rn(Y(e.y) - 12) + ' V' + rn(Y(e.y) + 12) + '" stroke="#2d5f61" stroke-width="1"/>' +
+      '</g>';
+    var midW = { x: (midMon.x + e.x) / 2, y: (midMon.y + e.y) / 2 };
+    var ax = X(e.x) - X(midMon.x), ay = Y(e.y) - Y(midMon.y);
+    var alen = Math.sqrt(ax * ax + ay * ay) || 1;
+    var ox = -ay / alen, oy = ax / alen;
+    if ((X(midW.x) - X(L.label.x)) * ox + (Y(midW.y) - Y(L.label.y)) * oy < 0) { ox = -ox; oy = -oy; }
+    var triPos = { x: X(midW.x) + ox * 12, y: Y(midW.y) + oy * 12 };
+    var lp = { x: m0.x - back.x * 0.2, y: m0.y - back.y * 0.2 };
+    var rp = { x: m1.x - back.x * 0.2, y: m1.y - back.y * 0.2 };
+    if (L.shape === 'tri') {
+      lp = { x: m0.x + back.x * 0.2, y: m0.y + back.y * 0.2 };
+      rp = { x: m1.x + back.x * 0.2, y: m1.y + back.y * 0.2 };
+    }
+    var ep = { x: e.x + back.x * 0.46, y: e.y + back.y * 0.46 };
+    var dims = L.shape === 'tri' ? fmt(L.legA) + ' × ' + fmt(L.legB) + ' m · corner' : fmt(m.deskW) + ' × ' + fmt(m.deskD) + ' m';
+    var labels = '<g pointer-events="none" font-family="\'Helvetica Neue\',Helvetica,Arial,sans-serif" letter-spacing=".04em">' +
+      '<text x="' + rn(X(L.label.x)) + '" y="' + rn(Y(L.label.y)) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#221f1b">DESK / MIX</text>' +
+      '<text x="' + rn(X(L.label.x)) + '" y="' + rn(Y(L.label.y) + 12) + '" text-anchor="middle" font-size="6.9" fill="#6e675d">' + dims + '</text>' +
+      '<text x="' + rn(X(lp.x)) + '" y="' + rn(Y(lp.y) + 2) + '" text-anchor="middle" font-size="6.9" fill="#6e675d">L</text>' +
+      '<text x="' + rn(X(rp.x)) + '" y="' + rn(Y(rp.y) + 2) + '" text-anchor="middle" font-size="6.9" fill="#6e675d">R</text>' +
+      '<text x="' + rn(triPos.x) + '" y="' + rn(triPos.y) + '" text-anchor="middle" font-size="6.9" fill="#2d5f61">' + fmt(L.spread) + ' m triangle</text>' +
+      '<text x="' + rn(X(ep.x)) + '" y="' + rn(Y(ep.y)) + '" text-anchor="middle" font-size="6.9" fill="#2d5f61">EARS</text>' +
+      '</g>';
+    return desk + monitors + chair + overlay + labels;
+  }
+
+  function micMarker(xm, ym, anchor, label) {
+    var x = X(xm), y = Y(ym);
+    return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#a8452d" stroke="#fbf8f1" stroke-width="1.4"/>' +
+      '<path d="M' + x + ' ' + (y + 5) + 'V' + (y + 12) + '" stroke="#a8452d" stroke-width="1.4"/>' +
+      (label ? '<text x="' + x + '" y="' + (y - 9) + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="6.2" fill="#a8452d">MIC</text>' : '');
+  }
+
+  function voiceSVG() {
+    var v = state.voice, x = X(v.x), y = Y(v.y);
+    return '<g class="voice-overlay" data-drag="voice">' +
+      '<circle cx="' + x + '" cy="' + y + '" r="17" fill="transparent"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#a8452d"/>' +
+      '<rect x="' + (x - 4) + '" y="' + (y - 8) + '" width="8" height="12" rx="4" fill="#fbf8f1"/>' +
+      '<path d="M' + (x - 8) + ' ' + y + ' v2 a8 8 0 0 0 16 0 v-2" fill="none" stroke="#fbf8f1" stroke-width="1.6"/>' +
+      '<path d="M' + x + ' ' + (y + 10) + 'V' + (y + 17) + '" stroke="#fbf8f1" stroke-width="1.6"/>' +
+      '<text x="' + x + '" y="' + (y - 22) + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="7.4" font-weight="700" letter-spacing=".04em" fill="#a8452d">VOICE / PODCAST</text>' +
+      '</g>';
+  }
+
+  function renderPlan() {
+    if (!planSvg) return;
+    var W = state.room.w, L = state.room.l;
+    var s = Math.min(540 / W, 690 / L, 150);
+    var rw = W * s, rl = L * s;
+    var ox = 120 + (540 - rw) / 2;
+    var oy = 100 + (690 - rl) / 2;
+    view = { s: s, ox: ox, oy: oy, W: W, L: L };
+    X = function (m) { return ox + m * s; };
+    Y = function (m) { return oy + m * s; };
+    P = function (m) { return m * s; };
+    var q = function (n) { return Math.round(n * 10) / 10; };
+    var mode = planSvg.getAttribute('data-mode') || 'all';
+
+    var defs = '<defs>' +
+      '<pattern id="abs" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f2e2db"/><line x1="0" y1="0" x2="0" y2="10" stroke="#b4573e" stroke-width="2.4"/></pattern>' +
+      '<pattern id="trap" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="10" height="10" fill="#dfeceb"/><line x1="0" y1="0" x2="0" y2="10" stroke="#3a7476" stroke-width="2.2"/></pattern>' +
+      '<pattern id="rug" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#b99a6c" opacity=".55"/><circle cx="9" cy="9" r="1" fill="#b99a6c" opacity=".35"/></pattern>' +
+      '<pattern id="curtain" width="12" height="20" patternUnits="userSpaceOnUse"><rect width="12" height="20" fill="#d9eaec"/><path d="M0 0 q6 5 0 10 q-6 5 0 10" fill="none" stroke="#4c858c" stroke-width="1.3"/></pattern>' +
+      '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3a2f24" flood-opacity=".10"/></filter>' +
+      '<clipPath id="roomClip"><rect x="' + ox + '" y="' + oy + '" width="' + rw + '" height="' + rl + '"/></clipPath>' +
+      '</defs>';
+
+    var out = defs + '<rect width="780" height="900" fill="#f8f2e7"/>';
+
+    // room dimensions
+    out += '<g fill="none" stroke="#8d8273" stroke-width=".8">' +
+      '<path d="M' + q(X(0)) + ' ' + q(Y(0) - 38) + 'H' + q(X(W)) + '"/>' +
+      '<path d="M' + q(X(0)) + ' ' + q(Y(0) - 44) + 'V' + q(Y(0) - 32) + 'M' + q(X(W)) + ' ' + q(Y(0) - 44) + 'V' + q(Y(0) - 32) + '"/>' +
+      '<path d="M' + q(X(0) - 44) + ' ' + q(Y(0)) + 'V' + q(Y(L)) + '"/>' +
+      '<path d="M' + q(X(0) - 50) + ' ' + q(Y(0)) + 'H' + q(X(0) - 38) + 'M' + q(X(0) - 50) + ' ' + q(Y(L)) + 'H' + q(X(0) - 38) + '"/>' +
+      '</g>' +
+      '<g font-family="\'SFMono-Regular\',Menlo,monospace" font-size="10" letter-spacing=".06em" fill="#6e675d">' +
+      '<text x="' + q(X(W / 2)) + '" y="' + q(Y(0) - 46) + '" text-anchor="middle">' + fmt(W) + ' m</text>' +
+      '<text x="' + q(X(0) - 56) + '" y="' + q(Y(L / 2)) + '" text-anchor="middle" transform="rotate(-90 ' + q(X(0) - 56) + ' ' + q(Y(L / 2)) + ')">' + fmt(L) + ' m</text>' +
+      '</g>';
+
+    // walls + grid
+    out += '<rect x="' + q(ox - 14) + '" y="' + q(oy - 14) + '" width="' + q(rw + 28) + '" height="' + q(rl + 28) + '" fill="#e7ddce" stroke="#2a2621" stroke-width="1.2"/>';
+    out += '<rect x="' + q(ox) + '" y="' + q(oy) + '" width="' + q(rw) + '" height="' + q(rl) + '" fill="#fbf8f1" stroke="#2a2621" stroke-width="1.2"/>';
+    var grid = '';
+    for (var gx = 0.5; gx < W - 0.01; gx += 0.5) grid += '<line x1="' + q(X(gx)) + '" y1="' + q(Y(0)) + '" x2="' + q(X(gx)) + '" y2="' + q(Y(L)) + '"/>';
+    for (var gy = 0.5; gy < L - 0.01; gy += 0.5) grid += '<line x1="' + q(X(0)) + '" y1="' + q(Y(gy)) + '" x2="' + q(X(W)) + '" y2="' + q(Y(gy)) + '"/>';
+    out += '<g clip-path="url(#roomClip)" stroke="#d9cfbf" stroke-width=".7">' + grid + '</g>';
+
+    // openings
+    out += openingPoly(state.door.wall, state.door.offset, state.door.offset + state.door.width, '#f8f2e7', 'none');
+    out += openingPoly(state.window.wall, state.window.offset, state.window.offset + state.window.width, '#d9eaec', '#2a2621');
+    out += windowSVG();
+    out += doorSVG();
+    out += openingDim(state.door.wall, state.door.offset, state.door.offset + state.door.width, fmt(state.door.width) + ' m door');
+    out += openingDim(state.window.wall, state.window.offset, state.window.offset + state.window.width, fmt(state.window.width) + ' m window');
+
+    // treatments
+    var trapLeg = P(0.4);
+    var traps = '<g fill="url(#trap)" stroke="#3a7476" stroke-width="1.2">' +
+      '<polygon points="' + q(ox) + ',' + q(oy) + ' ' + q(ox + trapLeg) + ',' + q(oy) + ' ' + q(ox) + ',' + q(oy + trapLeg) + '"/>' +
+      '<polygon points="' + q(ox + rw - trapLeg) + ',' + q(oy) + ' ' + q(ox + rw) + ',' + q(oy) + ' ' + q(ox + rw) + ',' + q(oy + trapLeg) + '"/>' +
+      '<polygon points="' + q(ox + rw - trapLeg) + ',' + q(oy + rl) + ' ' + q(ox + rw) + ',' + q(oy + rl) + ' ' + q(ox + rw) + ',' + q(oy + rl - trapLeg) + '"/>' +
+      '</g>';
+
+    var m = state.mix;
+    var lay = mixLayout();
+    var frontAbs = lay.absFront.map(function (r) { return boxRectSVG(r, 'url(#abs)', '#b4573e'); }).join('');
+    var sideAbs = lay.absSide.map(function (r) { return boxRectSVG(r, 'url(#abs)', '#b4573e'); }).join('');
+    var cloudR = lay.cloud;
+    var cloud = '<rect x="' + q(X(cloudR.x)) + '" y="' + q(Y(cloudR.y)) + '" width="' + q(P(cloudR.w)) + '" height="' + q(P(cloudR.h)) + '" rx="4" fill="url(#abs)" opacity=".18" stroke="#b4573e" stroke-width="1.2" stroke-dasharray="6 5"/>';
+    var curtain = stripIn(state.window.wall, state.window.offset, state.window.offset + state.window.width, Math.max(7, P(0.07)), 'url(#curtain)', '#4c858c', '');
+    var doorPanel = stripIn(state.door.wall, state.door.offset + 0.05, state.door.offset + state.door.width - 0.05, Math.max(4, P(0.05)), 'url(#abs)', '#b4573e', '4 3');
+
+    // rug
+    var rug = '<rect x="' + q(X(state.rug.x)) + '" y="' + q(Y(state.rug.y)) + '" width="' + P(state.rug.w) + '" height="' + P(state.rug.d) + '" rx="7" fill="url(#rug)" stroke="#c9b48f" stroke-width="1" stroke-dasharray="5 4"/>';
+
+    // labels for room
+    var roomLabels = '<g pointer-events="none" font-family="\'Helvetica Neue\',Helvetica,Arial,sans-serif" letter-spacing=".04em">' +
+      '<text x="' + q(X(W / 2)) + '" y="' + q(Y(0) - 19) + '" text-anchor="middle" font-size="7.3" fill="#8d8273">FRONT WALL</text>' +
+      '<text x="' + q(X(W / 2)) + '" y="' + q(Y(L) - 7) + '" text-anchor="middle" font-size="7.3" fill="#8d8273">REAR WALL</text>' +
+      '</g>';
+
+    // items
+    var items = '';
+    items += heaterSVG();
+    items += rug;
+    items += pianoSVG();
+    items += organSVG();
+    items += ampSVG(state.amps[0], 0);
+    items += ampSVG(state.amps[1], 1);
+    items += '<g data-drag="gobo">' +
+      '<rect x="' + q(X(state.gobo.x)) + '" y="' + q(Y(state.gobo.y)) + '" width="' + P(state.gobo.w) + '" height="' + P(state.gobo.d) + '" rx="3" fill="url(#abs)" stroke="#b4573e" stroke-width="1" stroke-dasharray="4 3" transform="rotate(-2 ' + q(X(state.gobo.x + state.gobo.w / 2)) + ' ' + q(Y(state.gobo.y + state.gobo.d / 2)) + ')"/>' +
+      '<rect x="' + q(X(state.gobo.x) - 4) + '" y="' + q(Y(state.gobo.y) - 8) + '" width="' + (P(state.gobo.w) + 8) + '" height="' + (P(state.gobo.d) + 16) + '" fill="transparent"/>' +
+      '</g>';
+    items += mixSVG();
+    items += voiceSVG();
+
+    // labels for items and treatment
+    var absLabels = lay.shape === 'tri' ? '' : lay.absSide.map(function (r) {
+      return '<text x="' + q(X(r.x + r.w / 2)) + '" y="' + q(Y(r.y + r.h / 2) - 5) + '" text-anchor="middle" font-size="6.2" fill="#8f3823">ABS</text>';
+    }).join('');
+    var cloudLabelPos;
+    if (lay.shape === 'rect') {
+      var cloudD = Math.min(1.2, Math.max(0.6, lay.earV));
+      var cloudW = Math.min(1.6, m.deskW + 0.4);
+      cloudLabelPos = l2w(lay.frame, lay.earU - cloudW / 2 + 0.12, lay.gap + 0.04 + cloudD);
+    } else {
+      cloudLabelPos = { x: cloudR.x + cloudR.w / 2, y: cloudR.y + cloudR.h / 2 };
+      if (lay.wall === 'front') cloudLabelPos.y = cloudR.y + cloudR.h;
+      else if (lay.wall === 'rear') cloudLabelPos.y = cloudR.y;
+      else if (lay.wall === 'left') cloudLabelPos.x = cloudR.x + cloudR.w;
+      else cloudLabelPos.x = cloudR.x;
+    }
+    var itemLabels = '<g pointer-events="none" font-family="\'Helvetica Neue\',Helvetica,Arial,sans-serif" letter-spacing=".04em">' +
+      '<text x="' + q(X(state.rug.x + state.rug.w / 2)) + '" y="' + q(Y(state.rug.y + state.rug.d - 0.17)) + '" text-anchor="middle" font-size="8.3" font-weight="700" fill="#221f1b">TRACKING ZONE</text>' +
+      '<text x="' + q(X(state.rug.x + state.rug.w / 2)) + '" y="' + q(Y(state.rug.y + state.rug.d - 0.17) + 11) + '" text-anchor="middle" font-size="6.7" fill="#6e675d">2 × 2 m rug</text>' +
+      '<text x="' + q(X(state.gobo.x + state.gobo.w) + 5) + '" y="' + q(Y(state.gobo.y) + 10) + '" font-size="6.5" fill="#a8452d">GOBO</text>' +
+      '<text x="' + q(X(cloudLabelPos.x)) + '" y="' + q(Y(cloudLabelPos.y) + 10) + '" text-anchor="middle" font-size="6.6" fill="#a8452d">CLOUD</text>' +
+      absLabels +
+      '</g>';
+
+    // mics
+    var mics = '<g class="track-overlay">' +
+      micMarker(state.piano.x + state.piano.w + 0.25, state.piano.y + state.piano.d * 0.55, 'start', true) +
+      micMarker(state.organ.x + state.organ.w / 2, state.organ.y - 0.2, 'middle', true) +
+      micMarker(state.amps[0].x - 0.14, state.amps[0].y + state.amps[0].d / 2, 'end', true) +
+      '</g>';
+
+    // scale bar
+    var sx = X(W) - s, sy = Math.min(oy + rl + 72, 872);
+    if (sx < ox) sx = ox;
+    var scaleBar = '<g pointer-events="none">' +
+      '<path d="M' + q(sx) + ' ' + q(sy) + 'H' + q(sx + s) + '" stroke="#8d8273" stroke-width=".8" fill="none"/>' +
+      '<path d="M' + q(sx) + ' ' + q(sy - 5) + 'V' + q(sy + 5) + 'M' + q(sx + s / 2) + ' ' + q(sy - 4) + 'V' + q(sy + 4) + 'M' + q(sx + s) + ' ' + q(sy - 5) + 'V' + q(sy + 5) + '" stroke="#8d8273" stroke-width=".8" fill="none"/>' +
+      '<g font-family="\'SFMono-Regular\',Menlo,monospace" font-size="8" fill="#6e675d" text-anchor="middle">' +
+      '<text x="' + q(sx) + '" y="' + q(sy + 17) + '">0</text>' +
+      '<text x="' + q(sx + s / 2) + '" y="' + q(sy + 17) + '">0.5</text>' +
+      '<text x="' + q(sx + s) + '" y="' + q(sy + 17) + '">1 m</text>' +
+      '</g></g>';
+
+    out += traps + frontAbs + sideAbs + cloud + curtain + doorPanel + roomLabels + items + mics + itemLabels + scaleBar;
+
+    // selection
+    if (selected) {
+      var b = boundsOf(selected);
+      if (b) {
+        var bx = X(b.x) - 4, by = Y(b.y) - 4, bw = P(b.w) + 8, bh = P(b.h) + 8;
+        out += '<g data-selection="1" pointer-events="none">' +
+          '<rect x="' + q(bx) + '" y="' + q(by) + '" width="' + q(bw) + '" height="' + q(bh) + '" rx="3" fill="none" stroke="#a8452d" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+          '<rect x="' + q(bx - 3) + '" y="' + q(by - 3) + '" width="6" height="6" fill="#fbf8f1" stroke="#a8452d" stroke-width="1"/>' +
+          '<rect x="' + q(bx + bw - 3) + '" y="' + q(by - 3) + '" width="6" height="6" fill="#fbf8f1" stroke="#a8452d" stroke-width="1"/>' +
+          '<rect x="' + q(bx - 3) + '" y="' + q(by + bh - 3) + '" width="6" height="6" fill="#fbf8f1" stroke="#a8452d" stroke-width="1"/>' +
+          '<rect x="' + q(bx + bw - 3) + '" y="' + q(by + bh - 3) + '" width="6" height="6" fill="#fbf8f1" stroke="#a8452d" stroke-width="1"/>' +
+          '</g>';
+      }
+    }
+
+    planSvg.setAttribute('data-mode', mode);
+    planSvg.innerHTML = out;
+  }
+
+  function boundsOf(id) {
+    if (id === 'mix') return mixLayout().bounds;
+    if (id === 'heater') {
+      var h = heaterBox();
+      return { x: h.x, y: h.y, w: h.w, h: h.d };
+    }
+    if (id === 'voice') return { x: state.voice.x - 0.03, y: state.voice.y - 0.03, w: 0.06, h: 0.06 };
+    if (id === 'amp1') return state.amps[0];
+    if (id === 'amp2') return state.amps[1];
+    var b = state[id];
+    return b ? { x: b.x, y: b.y, w: b.w, h: b.d } : null;
+  }
+
+  function dragBox(id) {
+    if (id === 'mix') return mixLayout().deskBox;
+    if (id === 'heater') return heaterBox();
+    if (id === 'voice') return { x: state.voice.x, y: state.voice.y, w: 0.01, d: 0.01 };
+    if (id === 'amp1') return state.amps[0];
+    if (id === 'amp2') return state.amps[1];
+    return state[id];
+  }
+
+  function setDragPos(id, x, y) {
+    if (id === 'voice') { state.voice.x = x; state.voice.y = y; return; }
+    if (id === 'amp1') { state.amps[0].x = x; state.amps[0].y = y; return; }
+    if (id === 'amp2') { state.amps[1].x = x; state.amps[1].y = y; return; }
+    if (id === 'heater') { return; }
+    var b = state[id];
+    if (b) { b.x = x; b.y = y; }
+  }
+
+  function pointerM(e) {
+    var pt = planSvg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    var p = pt.matrixTransform(planSvg.getScreenCTM().inverse());
+    return { x: (p.x - view.ox) / view.s, y: (p.y - view.oy) / view.s };
+  }
+
+  function moveHeater(p) {
+    var W = state.room.w, L = state.room.l;
+    var d = { left: p.x, right: W - p.x, front: p.y, rear: L - p.y };
+    var wall = 'left';
+    if (d.right < d[wall]) wall = 'right';
+    if (d.front < d[wall]) wall = 'front';
+    if (d.rear < d[wall]) wall = 'rear';
+    var g = wallGeom(wall);
+    var t = (p.x - g.ox) * g.tx + (p.y - g.oy) * g.ty;
+    state.heater.wall = wall;
+    state.heater.offset = round2(t - state.heater.width / 2);
+  }
+
+  function moveMix(p) {
+    var m = state.mix;
+    var best = null;
+    ['front', 'rear', 'left', 'right'].forEach(function (wall) {
+      var g = wallGeom(wall);
+      var dist = Math.abs(w2v(g, p.x, p.y));
+      if (!best || dist < best.dist) best = { wall: wall, dist: dist, u: w2u(g, p.x, p.y), len: g.len };
+    });
+    var current = wallGeom(m.wall);
+    var currentDist = Math.abs(w2v(current, p.x, p.y));
+    if (best.dist < 0.45 || best.dist < currentDist) m.wall = best.wall;
+    var g = wallGeom(m.wall);
+    var u = clamp(w2u(g, p.x, p.y), 0, g.len);
+    if (m.shape === 'tri') {
+      m.corner = u < g.len / 2 ? 'start' : 'end';
+    } else {
+      m.offset = round2(clamp(u - m.deskW / 2, 0.05, Math.max(0.05, g.len - m.deskW - 0.05)));
+    }
+  }
+
+  function onPointerDown(e) {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    var hit = e.target.closest ? e.target.closest('[data-drag]') : null;
+    if (!hit) {
+      selected = null;
+      renderPlan();
+      updateStatus();
+      return;
+    }
+    e.preventDefault();
+    selected = hit.getAttribute('data-drag');
+    var p = pointerM(e);
+    if (selected === 'heater' || selected === 'mix') {
+      drag = { id: selected, px: p.x, py: p.y };
+    } else {
+      var b = dragBox(selected);
+      drag = { id: selected, dx: p.x - b.x, dy: p.y - b.y };
+    }
+    document.body.classList.add('is-dragging');
+    renderPlan();
+    updateStatus();
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp, { once: true });
+    window.addEventListener('pointercancel', onPointerUp, { once: true });
+  }
+
+  function onPointerMove(e) {
+    if (!drag) return;
+    e.preventDefault();
+    var p = pointerM(e);
+    if (drag.id === 'heater') {
+      moveHeater(p);
+    } else if (drag.id === 'mix') {
+      moveMix(p);
+    } else {
+      var b = dragBox(drag.id);
+      var nx = p.x - drag.dx;
+      var ny = p.y - drag.dy;
+      var snap = 0.1;
+      if (Math.abs(nx) < snap) nx = 0;
+      if (Math.abs(state.room.w - (nx + b.w)) < snap) nx = state.room.w - b.w;
+      if (Math.abs(ny) < snap) ny = 0;
+      if (Math.abs(state.room.l - (ny + b.d)) < snap) ny = state.room.l - b.d;
+      setDragPos(drag.id, round2(nx), round2(ny));
+    }
+    applyConstraints();
+    renderPlan();
+    updateStatus();
+  }
+
+  function onPointerUp() {
+    if (!drag) return;
+    drag = null;
+    document.body.classList.remove('is-dragging');
+    window.removeEventListener('pointermove', onPointerMove);
+    applyConstraints();
+    renderAll();
+    syncInputs();
+    saveState();
+  }
+
+  function updateStatus() {
+    var el = $('selectionInfo');
+    if (!el) return;
+    if (!selected) {
+      el.textContent = 'Drag any item in the plan. Use the fields above to change the room or openings.';
+      return;
+    }
+    var W = state.room.w, L = state.room.l;
+    if (selected === 'mix') {
+      var m = state.mix, mL = mixLayout();
+      var dims = mL.shape === 'tri'
+        ? 'triangle legs ' + fmt(mL.legA) + ' × ' + fmt(mL.legB) + ' m'
+        : fmt(m.deskW) + ' × ' + fmt(m.deskD) + ' m desk';
+      var where = mL.shape === 'tri'
+        ? ' · tucked into the ' + cornerLabel(m.wall, m.corner)
+        : ' · ' + fmt(m.offset) + ' m along the ' + m.wall + ' wall';
+      el.innerHTML = '<b>Desk / mix</b> — ' + dims + where + ' · ears ' + fmt(mL.earsFromWall) + ' m from that wall · ' + fmt(mL.spread) + ' m triangle';
+      return;
+    }
+    if (selected === 'heater') {
+      var h = state.heater;
+      el.innerHTML = '<b>Heater</b> — ' + fmt(h.width) + ' m wide · ' + h.wall + ' wall · ' + fmt(h.offset) + ' m from the ' + cornerName(h.wall);
+      return;
+    }
+    if (selected === 'voice') {
+      el.innerHTML = '<b>Voice position</b> — ' + fmt(state.voice.x) + ' m from the left wall · ' + fmt(state.voice.y) + ' m from the front wall';
+      return;
+    }
+    var b = boundsOf(selected);
+    var names = { piano: 'Upright piano', organ: 'Hammond organ', amp1: 'Amp 1', amp2: 'Amp 2', rug: 'Rug', gobo: 'Gobo' };
+    var name = names[selected] || selected;
+    var dists = { left: b.x, right: W - (b.x + b.w), front: b.y, rear: L - (b.y + b.h) };
+    var nearest = 'left';
+    Object.keys(dists).forEach(function (k) { if (dists[k] < dists[nearest]) nearest = k; });
+    var gap = Math.max(0, dists[nearest]);
+    var size = selected === 'piano' ? fmt(b.h) + ' × ' + fmt(b.w) : fmt(b.w) + ' × ' + fmt(b.h);
+    el.innerHTML = '<b>' + name + '</b> — ' + size + ' m · ' + fmt(gap) + ' m from the ' + nearest + ' wall';
+  }
+
+  function renderElevation() {
+    if (!elevSvg) return;
+    var m = state.mix, L = mixLayout();
+    var wall = L.wall, span = wallLen(wall), H = state.room.h;
+    var s = Math.min(360 / span, 250 / H, 110);
+    var wallW = span * s, wallH = H * s;
+    var x0 = 60 + (360 - wallW) / 2;
+    var floor = 290, y0 = floor - wallH;
+    var EX = function (mtr) { return x0 + mtr * s; };
+    var EY = function (mtr) { return floor - mtr * s; };
+    var q = function (n) { return Math.round(n * 10) / 10; };
+    var cloudH = H >= 2.4 ? 2.2 : Math.max(1.9, H - 0.2);
+
+    var defs = '<defs>' +
+      '<pattern id="eTrap" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="10" height="10" fill="#dfeceb"/><line x1="0" y1="0" x2="0" y2="10" stroke="#3a7476" stroke-width="2.2"/></pattern>' +
+      '<pattern id="eAbs" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f2e2db"/><line x1="0" y1="0" x2="0" y2="10" stroke="#b4573e" stroke-width="2.4"/></pattern>' +
+      '</defs>';
+
+    var out = defs + '<rect width="480" height="340" fill="#f8f2e7"/>' +
+      '<text x="60" y="28" font-family="\'SFMono-Regular\',Menlo,monospace" font-size="9" letter-spacing=".12em" fill="#a8452d">' + wall.toUpperCase() + ' ELEVATION</text>' +
+      '<rect x="' + q(x0) + '" y="' + q(y0) + '" width="' + q(wallW) + '" height="' + q(wallH) + '" fill="#fbf8f1" stroke="#2a2621" stroke-width="1.2"/>' +
+      '<line x1="' + q(x0 - 10) + '" y1="' + floor + '" x2="' + q(x0 + wallW + 10) + '" y2="' + floor + '" stroke="#2a2621" stroke-width="2"/>';
+
+    var trapW = 0.4 * s;
+    out += '<rect x="' + q(x0) + '" y="' + q(y0) + '" width="' + q(trapW) + '" height="' + q(wallH) + '" fill="url(#eTrap)" stroke="#3a7476" stroke-width="1"/>' +
+      '<rect x="' + q(x0 + wallW - trapW) + '" y="' + q(y0) + '" width="' + q(trapW) + '" height="' + q(wallH) + '" fill="url(#eTrap)" stroke="#3a7476" stroke-width="1"/>';
+    if (wallW > 120) {
+      out += '<text x="' + q(x0 + trapW / 2) + '" y="' + q(y0 + wallH / 2) + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="6.7" fill="#2d5f61" transform="rotate(-90 ' + q(x0 + trapW / 2) + ' ' + q(y0 + wallH / 2) + ')">TRAP</text>';
+      out += '<text x="' + q(x0 + wallW - trapW / 2) + '" y="' + q(y0 + wallH / 2) + '" text-anchor="middle" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="6.7" fill="#2d5f61" transform="rotate(-90 ' + q(x0 + wallW - trapW / 2) + ' ' + q(y0 + wallH / 2) + ')">TRAP</text>';
+    }
+
+    if (state.window.wall === wall) {
+      var wx = EX(state.window.offset), wy = EY(state.window.sill + state.window.height);
+      var ww = state.window.width * s, wh = state.window.height * s;
+      out += '<rect x="' + q(wx) + '" y="' + q(wy) + '" width="' + q(ww) + '" height="' + q(wh) + '" fill="#d9eaec" stroke="#2a2621" stroke-width="1"/>';
+      out += '<line x1="' + q(wx + ww / 3) + '" y1="' + q(wy) + '" x2="' + q(wx + ww / 3) + '" y2="' + q(wy + wh) + '" stroke="#4c858c" stroke-width="1"/>' +
+        '<line x1="' + q(wx + ww * 2 / 3) + '" y1="' + q(wy) + '" x2="' + q(wx + ww * 2 / 3) + '" y2="' + q(wy + wh) + '" stroke="#4c858c" stroke-width="1"/>';
+    }
+
+    var midU = (L.monU[0] + L.monU[1]) / 2;
+    var absW = 0.6 * s, absH = 1.2 * s;
+    out += L.monU.map(function (u) {
+      return '<rect x="' + q(EX(u) - absW / 2) + '" y="' + q(EY(1.7)) + '" width="' + q(absW) + '" height="' + q(absH) + '" fill="url(#eAbs)" stroke="#b4573e" stroke-width="1"/>';
+    }).join('');
+
+    var deskX0 = EX(L.deskSpan[0]), deskX1 = EX(L.deskSpan[1]);
+    out += '<rect x="' + q(deskX0) + '" y="' + q(EY(0.74)) + '" width="' + q(deskX1 - deskX0) + '" height="7" fill="#e5d2ad" stroke="#2a2621" stroke-width="1"/>' +
+      '<rect x="' + q(deskX0 + 6) + '" y="' + q(EY(0.74) + 7) + '" width="5" height="' + q(floor - (EY(0.74) + 7)) + '" fill="#c8b28c" stroke="#2a2621" stroke-width=".8"/>' +
+      '<rect x="' + q(deskX1 - 11) + '" y="' + q(EY(0.74) + 7) + '" width="5" height="' + q(floor - (EY(0.74) + 7)) + '" fill="#c8b28c" stroke="#2a2621" stroke-width=".8"/>';
+
+    L.monU.forEach(function (u) {
+      var boxW = 0.2 * s, boxH = 0.3 * s;
+      out += '<rect x="' + q(EX(u) - boxW / 2) + '" y="' + q(EY(1.35)) + '" width="' + q(boxW) + '" height="' + q(boxH) + '" rx="1.5" fill="#3d3a34" stroke="#1e1b17" stroke-width=".8"/>';
+      out += '<circle cx="' + q(EX(u)) + '" cy="' + q(EY(1.28)) + '" r="3.2" fill="#b9b0a0"/>';
+      out += '<path d="M' + q(EX(u)) + ' ' + q(EY(1.05)) + 'V' + floor + '" stroke="#6e675d" stroke-width="1.4"/>';
+      out += '<path d="M' + q(EX(u) - 0.09 * s) + ' ' + floor + 'H' + q(EX(u) + 0.09 * s) + '" stroke="#6e675d" stroke-width="1.4"/>';
+    });
+
+    var cloudR = L.cloud;
+    var cloudCenterU = w2u(L.frame, cloudR.x + cloudR.w / 2, cloudR.y + cloudR.h / 2);
+    var cloudProj = (wall === 'front' || wall === 'rear') ? cloudR.w : cloudR.h;
+    var cloudPx = Math.min(cloudProj, span - 0.2) * s;
+    out += '<rect x="' + q(EX(cloudCenterU) - cloudPx / 2) + '" y="' + q(EY(cloudH + 0.1)) + '" width="' + q(cloudPx) + '" height="' + q(0.1 * s) + '" fill="url(#eAbs)" opacity=".45" stroke="#b4573e" stroke-width="1.1" stroke-dasharray="5 4"/>';
+
+    out += '<g font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="7.2" fill="#6e675d" text-anchor="middle">' +
+      '<text x="' + q(EX(cloudCenterU)) + '" y="' + q(EY(cloudH) - 7) + '">cloud</text>' +
+      '<text x="' + q(EX(midU)) + '" y="' + q(EY(1.35) + 4) + '" font-size="6.9" fill="#2d5f61">tweeter</text>' +
+      '<text x="' + q(EX(midU)) + '" y="' + q(floor - 10) + '">absorbers behind monitors</text>' +
+      '<text x="240" y="' + q(floor + 20) + '">' + wall + ' wall · ' + fmt(span) + ' m</text>' +
+      '</g>';
+
+    var dimX = x0 + wallW + 20;
+    var dims = [
+      { y: cloudH, label: fmt(cloudH) + ' m' },
+      { y: 1.2, label: '1.2 m' },
+      { y: 0.74, label: '0.74 m' }
+    ];
+    out += '<g fill="none" stroke="#8d8273" stroke-width=".8">' +
+      '<path d="M' + q(dimX) + ' ' + q(y0) + 'V' + floor + '"/>' +
+      dims.map(function (d) {
+        return '<path d="M' + q(dimX - 6) + ' ' + q(EY(d.y)) + 'H' + q(dimX + 6) + '"/>';
+      }).join('') +
+      '</g>' +
+      '<g font-family="\'SFMono-Regular\',Menlo,monospace" font-size="7.4" fill="#6e675d">' +
+      dims.map(function (d) {
+        return '<text x="' + q(dimX + 10) + '" y="' + q(EY(d.y) + 3) + '">' + d.label + '</text>';
+      }).join('') +
+      '</g>';
+
+    elevSvg.innerHTML = out;
+  }
+
+  function setText(id, text) {
+    var el = $(id);
+    if (el) el.textContent = text;
+  }
+
+  function updateCopy() {
+    var W = state.room.w, L = state.room.l, H = state.room.h;
+    var area = W * L, vol = area * H;
+    var m = state.mix, mL = mixLayout();
+    var wall = mL.wall, opp = oppositeWall(wall);
+    var ears = mL.earsFromWall;
+    var behind = distanceToRoomEdge(mL.ear, mL.back);
+    var wallSpan = wallLen(wall);
+    var monOff = mL.monV;
+    var centered = mL.shape === 'rect' && Math.abs(mL.earU - wallSpan / 2) < 0.12;
+    var d = state.door, w = state.window, h = state.heater;
+    var deskSizeText = mL.shape === 'tri'
+      ? fmt(mL.legA) + ' × ' + fmt(mL.legB) + ' m (corner)'
+      : fmt(m.deskW) + ' × ' + fmt(m.deskD) + ' m';
+    var deskPosText = mL.shape === 'tri'
+      ? 'Corner desk tucked into the ' + cornerLabel(wall, m.corner) + ' of the ' + wall + ' wall'
+      : fmt(m.offset) + ' m along the ' + wall + ' wall from the ' + cornerLabel(wall, 'start');
+
+    setText('metaRoom', fmt(W) + ' × ' + fmt(L) + ' × ' + fmt(H) + ' m · Flat · One room');
+    setText('heroArea', fmt(area, 1));
+    setText('briefRoom', fmt(W) + ' × ' + fmt(L) + ' m, ' + fmt(H) + ' m high');
+    setText('statArea', fmt(area, 1));
+    setText('statVol', fmt(vol, 1));
+    setText('statEars', fmt(ears));
+    setText('statSpread', fmt(mL.spread));
+    setText('assumptionText', 'Drawn for a ' + fmt(W) + ' × ' + fmt(L) + ' × ' + fmt(H) + ' m room, door on the ' + d.wall + ' wall (' + fmt(d.offset) + ' m from the ' + cornerName(d.wall) + '), window on the ' + w.wall + ' wall (' + fmt(w.offset) + ' m from the ' + cornerName(w.wall) + '). Drag any item or edit the measurements above; the drawing and the numbers update together.');
+    setText('principleLength', 'Firing the monitors off the ' + wall + ' wall gives the low end more distance to decay and keeps the ' + opp + ' wall ' + fmt(behind) + ' m behind your head.');
+    setText('frontHalf', 'The mix end is a proper listening room. The ' + (mL.shape === 'tri' ? 'corner desk' : 'desk') + ' sits ' + (centered ? 'centred on' : 'on') + ' the ' + fmt(wallSpan) + ' m ' + wall + ' wall, the monitors sit ' + fmt(monOff) + ' m off that wall, and the ears land ' + fmt(ears) + ' m from it — about ' + Math.round(ears / wallDepth(wall) * 100) + '% of the distance across the room. The ' + fmt(mL.spread) + ' m triangle puts the tweeters at ear height and keeps the first reflections controlled.');
+    setText('posEarsValue', fmt(ears) + ' m from the ' + wall + ' wall');
+    setText('posEarsWhy', 'About ' + Math.round(ears / wallDepth(wall) * 100) + '% of the distance across the room. Far enough to avoid the pressure zone at the wall, close enough to keep the ' + opp + ' wall ' + fmt(behind) + ' m behind you.');
+    setText('posTriangleValue', fmt(mL.spread) + ' m equilateral');
+    setText('posTriangleWhy', 'Tweeters at ' + fmt(mL.spread) + ' m apart, ' + fmt(monOff) + ' m off the ' + wall + ' wall, toed in 12–15°. Start here, then measure and adjust.');
+    setText('placementIntro', 'Every item has a footprint and a reason. The positions below follow the drawing: door on the ' + d.wall + ' wall, window on the ' + w.wall + ' wall. Drag the items in the plan above or move the openings in the measurement panel.');
+    setText('deskSize', deskSizeText);
+    setText('deskPos', deskPosText);
+    setText('monitorPos', fmt(mL.spread) + ' m apart, ' + fmt(monOff) + ' m off the ' + wall + ' wall');
+    setText('chairPos', fmt(ears) + ' m out from the ' + wall + ' wall');
+    setText('pianoPos', 'Near ' + nearestWall(state.piano) + '; ' + fmt(state.piano.y) + '–' + fmt(state.piano.y + state.piano.d) + ' m from the front');
+    setText('organPos', 'Near ' + nearestWall(state.organ) + '; ' + fmt(state.organ.x) + '–' + fmt(state.organ.x + state.organ.w) + ' m from the left');
+    setText('ampPos', 'Near ' + nearestWall(state.amps[0]) + '; ' + fmt(state.amps[0].y) + '–' + fmt(state.amps[1].y + state.amps[1].d) + ' m from the front');
+    setText('heatSize', fmt(h.width) + ' × ' + fmt(h.depth) + ' m');
+    setText('heatPos', wallName(h.wall) + ' wall, ' + fmt(h.offset) + '–' + fmt(h.offset + h.width) + ' m from the ' + cornerName(h.wall));
+    setText('rugPos', 'Centre of the tracking zone, ' + fmt(state.rug.x) + '–' + fmt(state.rug.x + state.rug.w) + ' m from the left, ' + fmt(state.rug.y) + '–' + fmt(state.rug.y + state.rug.d) + ' m from the front');
+    setText('doorSize', fmt(d.width) + ' m swing');
+    var hingeLabel = d.hinge === 'end' ? 'far' : 'near';
+    setText('doorPos', wallName(d.wall) + ' wall, ' + fmt(d.offset) + '–' + fmt(d.offset + d.width) + ' m from the ' + cornerName(d.wall) + '; hinge ' + hingeLabel + ', opens inward');
+    setText('winSize', fmt(w.width) + ' × ' + fmt(w.height) + ' m');
+    setText('winPos', wallName(w.wall) + ' wall, ' + fmt(w.offset) + '–' + fmt(w.offset + w.width) + ' m from the ' + cornerName(w.wall) + '; sill ' + fmt(w.sill) + ' m');
+    setText('treatmentArea', fmt(area, 1));
+    setText('footerAssumptions', 'Assumptions: ' + fmt(W) + ' × ' + fmt(L) + ' × ' + fmt(H) + ' m; door on the ' + d.wall + ' wall at ' + fmt(d.offset) + ' m; window on the ' + w.wall + ' wall at ' + fmt(w.offset) + ' m; upright piano 1.5 × 0.65 m; Hammond 1.1 × 0.7 m, no Leslie. Edit the measurements above or drag the plan — the sequence of zones stays the same. This is a layout study, not structural, fire or electrical advice; check the lease, floor loading and local regulations before building.');
+
+    var cloudH = H >= 2.4 ? 2.2 : Math.max(1.9, H - 0.2);
+    setText('elevCaption', wallName(wall) + '-wall elevation. The panels sit behind the monitors at ear height; the cloud is at ' + fmt(cloudH) + ' m. The desk stays shallow so the screen does not become a third speaker.');
+
+    var desc = 'A ' + fmt(W) + ' by ' + fmt(L) + ' metre room. ' + (mL.shape === 'tri' ? 'Corner desk and monitors tucked into the ' + cornerLabel(wall, m.corner) + ' of the ' + wall + ' wall' : 'Desk and monitors on the ' + wall + ' wall') + ', upright piano near the ' + nearestWall(state.piano) + ', Hammond organ near the ' + nearestWall(state.organ) + ', amps and heater in place, corner bass traps and a central tracking rug.';
+    planSvg.setAttribute('aria-label', desc);
+    var pd = $('planDesc');
+    if (pd) pd.textContent = desc;
+  }
+
+  function distanceToRoomEdge(p, dir) {
+    var W = state.room.w, L = state.room.l;
+    var tx = dir.x > 1e-6 ? (W - p.x) / dir.x : dir.x < -1e-6 ? (0 - p.x) / dir.x : Infinity;
+    var ty = dir.y > 1e-6 ? (L - p.y) / dir.y : dir.y < -1e-6 ? (0 - p.y) / dir.y : Infinity;
+    return Math.max(0, Math.min(tx, ty));
+  }
+
+  function nearestWall(b) {
+    var W = state.room.w, L = state.room.l;
+    var d = { left: b.x, right: W - (b.x + b.w), front: b.y, rear: L - (b.y + b.d) };
+    var k = 'left';
+    Object.keys(d).forEach(function (key) { if (d[key] < d[k]) k = key; });
+    if (d[k] > 0.3) return 'the ' + k + ' side, ' + fmt(d[k]) + ' m off the wall';
+    return 'the ' + k + ' wall';
+  }
+
+  function syncInputs() {
+    var m = state.mix, L = mixLayout();
+    $('roomW').value = fmt(state.room.w);
+    $('roomL').value = fmt(state.room.l);
+    $('roomH').value = fmt(state.room.h);
+    $('mixSpread').value = fmt(L.spread);
+    $('mixEars').value = fmt(L.earsFromWall);
+    $('deskW').value = fmt(m.deskW);
+    $('deskD').value = fmt(m.deskD);
+    if ($('deskWall')) $('deskWall').value = m.wall;
+    if ($('deskShape')) $('deskShape').value = m.shape;
+    if ($('deskCorner')) $('deskCorner').value = m.corner;
+    if ($('deskOffset')) $('deskOffset').value = fmt(m.offset);
+    var tri = m.shape === 'tri';
+    var cornerRow = $('deskCornerRow'), offsetRow = $('deskOffsetRow');
+    if (cornerRow) cornerRow.style.display = tri ? '' : 'none';
+    if (offsetRow) offsetRow.style.display = tri ? 'none' : '';
+    setText('deskWLabel', tri ? 'Leg A' : 'Width');
+    setText('deskDLabel', tri ? 'Leg B' : 'Depth');
+    $('winWall').value = state.window.wall;
+    $('winOffset').value = fmt(state.window.offset);
+    $('winWidth').value = fmt(state.window.width);
+    $('winSill').value = fmt(state.window.sill);
+    $('winHeight').value = fmt(state.window.height);
+    $('doorWall').value = state.door.wall;
+    $('doorOffset').value = fmt(state.door.offset);
+    $('doorWidth').value = fmt(state.door.width);
+    var flipBtn = $('flipDoor');
+    if (flipBtn) flipBtn.textContent = 'Flip: ' + (state.door.hinge === 'end' ? 'far' : 'near');
+    $('heatWall').value = state.heater.wall;
+    $('heatOffset').value = fmt(state.heater.offset);
+    $('heatWidth').value = fmt(state.heater.width);
+    $('heatDepth').value = fmt(state.heater.depth);
+  }
+
+  function renderAll() {
+    applyConstraints();
+    renderPlan();
+    renderElevation();
+    updateCopy();
+    updateStatus();
+  }
+
+  function wire() {
+    var ids = ['roomW', 'roomL', 'roomH', 'mixSpread', 'mixEars', 'deskW', 'deskD', 'deskWall', 'deskShape', 'deskCorner', 'deskOffset', 'winWall', 'winOffset', 'winWidth', 'winSill', 'winHeight', 'doorWall', 'doorOffset', 'doorWidth', 'heatWall', 'heatOffset', 'heatWidth', 'heatDepth'];
+    ids.forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('change', function () {
+        var num = parseFloat(el.value);
+        if (el.tagName === 'SELECT') {
+          if (id === 'winWall') state.window.wall = el.value;
+          if (id === 'doorWall') state.door.wall = el.value;
+          if (id === 'heatWall') state.heater.wall = el.value;
+          if (id === 'deskWall') state.mix.wall = el.value;
+          if (id === 'deskShape') state.mix.shape = el.value === 'tri' ? 'tri' : 'rect';
+          if (id === 'deskCorner') state.mix.corner = el.value === 'end' ? 'end' : 'start';
+        } else {
+          if (!isFinite(num)) { syncInputs(); return; }
+          if (id === 'roomW' || id === 'roomL') {
+            var ow = state.room.w, ol = state.room.l;
+            if (id === 'roomW') state.room.w = clamp(num, 2.4, 8);
+            else state.room.l = clamp(num, 2.4, 8);
+            reflowRoom(ow, ol);
+          } else if (id === 'roomH') state.room.h = clamp(num, 2.2, 4);
+          else if (id === 'mixSpread') state.mix.spread = clamp(num, 0.3, 3);
+          else if (id === 'mixEars') state.mix.earDistance = clamp(num, 0.5, 8);
+          else if (id === 'deskW') state.mix.deskW = clamp(num, 0.4, 4);
+          else if (id === 'deskD') state.mix.deskD = clamp(num, 0.3, 4);
+          else if (id === 'deskOffset') state.mix.offset = num;
+          else if (id === 'winOffset') state.window.offset = num;
+          else if (id === 'winWidth') state.window.width = num;
+          else if (id === 'winSill') state.window.sill = num;
+          else if (id === 'winHeight') state.window.height = num;
+          else if (id === 'doorOffset') state.door.offset = num;
+          else if (id === 'doorWidth') state.door.width = num;
+          else if (id === 'heatOffset') state.heater.offset = num;
+          else if (id === 'heatWidth') state.heater.width = num;
+          else if (id === 'heatDepth') state.heater.depth = num;
+        }
+        applyConstraints();
+        renderAll();
+        syncInputs();
+        saveState();
+      });
+    });
+
+    planSvg.addEventListener('pointerdown', onPointerDown);
+
+    var flipDoor = $('flipDoor');
+    if (flipDoor) flipDoor.addEventListener('click', function () {
+      state.door.hinge = state.door.hinge === 'end' ? 'start' : 'end';
+      applyConstraints();
+      renderAll();
+      syncInputs();
+      saveState();
+    });
+
+    var reset = $('resetLayout');
+    if (reset) reset.addEventListener('click', function () {
+      state = clone(DEFAULT);
+      selected = null;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      renderAll();
+      syncInputs();
+      updateStatus();
+      saveState();
+    });
+
+    var printBtn = document.querySelector('.print-btn');
+    if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+    document.querySelectorAll('.mode-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        planSvg.setAttribute('data-mode', btn.dataset.mode);
+        document.querySelectorAll('.mode-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+      });
+    });
+  }
+
+  applyConstraints();
+  renderAll();
+  syncInputs();
+  wire();
+})();
+</script>
+</body>
+</html>
